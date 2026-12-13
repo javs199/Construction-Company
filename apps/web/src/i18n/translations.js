@@ -1,503 +1,356 @@
+// Textos del sitio. Todo dato comercial viene del sitio anterior o del cliente;
+// lo que falta confirmar está listado en Rediseño/implementacion/PENDIENTES.md.
+const BRAND = 'Anie Construction Company';
+
 const translations = {
   en: {
+    brand: BRAND,
     seo: {
-      title: "Construction Company | Luxury Construction & Property Care in Costa Rica",
-      description: "Luxury construction, remodeling, custom pools and jacuzzis, and property care and maintenance throughout Costa Rica.",
-      imageAlt: "Construction Company project and brand identity in Costa Rica."
-    },
-    header: {
-      company: 'Construction',
-      descriptor: 'Company'
+      title: `${BRAND} | Construction, Pools & Property Care in Costa Rica`,
+      description: 'Luxury construction, remodeling, custom pools and jacuzzis, and property care and maintenance throughout Costa Rica.',
+      imageAlt: `${BRAND} project and brand identity in Costa Rica.`,
     },
     navigation: [
       { label: 'Projects', href: '#projects' },
       { label: 'Services', href: '#services' },
-      { label: 'Our Approach', href: '#approach' },
-      { label: 'About', href: '#about' },
+      { label: 'Pools', href: '#pool-expertise' },
+      { label: 'Process', href: '#approach' },
+      { label: 'Owners abroad', href: '#remote-owners' },
+      { label: 'Jason', href: '#about' },
       { label: 'Contact', href: '#contact' },
     ],
     contact: {
-      emailSubject: 'Project Inquiry — Construction Company',
-      whatsappMessage: 'Hello Construction Company, I’d like to discuss a project or property in Costa Rica. Could we discuss the next steps?',
-      whatsappLabel: 'Discuss your project on WhatsApp (opens in a new tab)'
+      emailSubject: `Project inquiry, ${BRAND}`,
+      whatsappMessage: `Hello ${BRAND}, I’d like to discuss a project or property in Costa Rica.`,
+      whatsappLabel: 'Talk to us on WhatsApp (opens in a new tab)',
+      newTab: '(opens in a new tab)',
     },
     hero: {
-      eyebrow: 'Costa Rica · Design · Build · Steward',
-      headline: [
-        { text: 'Build. Transform.', br: true },
-        { text: 'Care for', br: true },
-        { text: 'Exceptional', accent: true, br: true },
-        { text: 'Properties.', br: false }
-      ],
-      supporting: "Construction, remodeling, custom pools, and property care throughout Costa Rica — backed by 12 years of hands-on experience, personal project oversight, and clear communication from start to finish.",
-      ctaDiscuss: 'Discuss Your Project',
-      ctaView: 'View Selected Work',
-      trustMarkers: [
-        "Jason’s 12 years of hands-on experience",
-        "Personal project oversight",
-        "Clear communication from start to finish"
-      ]
+      top: 'Construction, pools and property care in',
+      giant: 'Costa Rica',
+      subtitle: 'We build, remodel, make pools and care for homes across the country, with Jason Cascante personally overseeing the work.',
+      cta: 'Talk to us on WhatsApp',
+      secondary: 'See projects',
+      photo: 'Carabao Villa, Uvita. Our work: the pool and the finishes.',
     },
-    capabilities: [
-        "Luxury Construction",
-        "Remodeling & Renovation",
-        "Custom Pools & Jacuzzis",
-        "Property Care & Maintenance"
+    statement: {
+      text: 'One local partner, from the first conversation to caring for the finished home. Jason Cascante personally oversees the projects the company takes on.',
+      facts: [
+        { value: '12 years', label: 'of Jason’s hands-on site experience' },
+        { value: 'Four trades', label: 'construction, remodeling, pools and maintenance' },
+        { value: 'Nationwide', label: 'projects anywhere in Costa Rica' },
       ],
+    },
     projects: {
-      eyebrow: 'Selected Work',
-      headline: 'Spaces shaped by vision, place and purpose.',
-      body: "Selected Construction Company work across ground-up construction, pool and finish work, and residential projects in Costa Rica.",
-      list: [
-        {
-          "title": "Casa Dapezi",
-          "meta": "Manuel Antonio · Ground-Up Residential Construction · In Progress",
-          "alt": "Casa Dapezi under construction in Manuel Antonio during ground-up residential construction."
-        },
-        {
-          "title": "Carabao Villa",
-          "meta": "Uvita · Pool & Finish Work · Completed",
-          "alt": "Carabao Villa in Uvita featuring pool and finish work by Construction Company."
-        },
-        {
-          "title": "Private Residence — Las Olas",
-          "meta": "Dominicalito · Ground-Up Residential Construction · Completed",
-          "alt": "Construction-stage view of the residence in Las Olas, Dominicalito, a completed ground-up Construction Company project."
-        }
-      ]
+      title: 'Projects',
+      intro: 'Three jobs with confirmed photos. Tap one to see its photos.',
+      view: 'See photos',
+      viewCount: (n) => (n === 1 ? 'See the photo' : `See ${n} photos`),
+      list: {
+        carabao: { name: 'Carabao Villa', place: 'Uvita', scope: 'Pool and finishes', status: 'Completed', note: 'We built the pool and did the finishes. The house itself was already there.' },
+        dapezi: { name: 'Casa Dapezi', place: 'Manuel Antonio', scope: 'Ground-up home', status: 'In progress', note: 'A new home under construction. For now, one photo of the formwork.' },
+        lasOlas: { name: 'Las Olas', place: 'Dominicalito', scope: 'Ground-up private residence', status: 'Completed', note: 'The photo was taken during construction.' },
+      },
     },
-    trustedPartner: {
-      eyebrow: 'A Trusted Local Partner',
-      headline: 'One trusted local partner, from construction to long-term care.',
-      body: "Jason Cascante personally oversees projects, with a focus on trust, quality, creative solutions, and clear communication.",
-      principles: [
-        {
-          "title": "12 Years of Hands-On Experience",
-          "body": "Jason's experience was built on site, progressing from hands-on construction work to personally overseeing projects today."
-        },
-        {
-          "title": "Personal Project Oversight",
-          "body": "Jason remains directly involved in the projects Construction Company takes on, providing clients with a clear point of responsibility throughout the work."
-        },
-        {
-          "title": "Quality & Creative Solutions",
-          "body": "Every property presents different challenges. The approach combines quality workmanship with practical and creative solutions tailored to each project."
-        },
-        {
-          "title": "Clear Communication & Trust",
-          "body": "Clear communication is treated as part of the work itself, helping clients understand the process, decisions, and progress of their project."
-        }
-      ]
+    carabao: {
+      title: 'Carabao Villa, Uvita',
+      lead: 'Pool and finishes for an existing villa.',
+      body: 'We built the pool and did the finishes of this villa in Uvita. The house was already standing when we arrived. Drag the strip or use the arrows to walk through it.',
+      ctaWhatsapp: 'Ask about a pool',
+      ctaProjects: 'Other projects',
+    },
+    carousel: {
+      label: 'Photos',
+      prev: 'Previous photos',
+      next: 'Next photos',
+      open: 'Open photo',
+      hint: 'Drag, swipe or use the arrow keys',
+    },
+    lightbox: {
+      label: 'Photo viewer',
+      close: 'Close',
+      prev: 'Previous photo',
+      next: 'Next photo',
+      of: 'of',
+      pending: 'Pending client confirmation. Not published.',
     },
     services: {
-        "eyebrow": "Services",
-        "headline": "Complete expertise for exceptional properties.",
-        "list": [
-          {
-            "number": "01",
-            "title": "Luxury Construction",
-            "description": "Built with purpose. Managed with care.\n\nFrom initial planning through construction and final finishes, Construction Company delivers residential projects with a focus on quality, communication, and attention to detail.\n\nEach project is approached individually, coordinating the work required to bring the vision to life while maintaining clear communication throughout the process.\n\nWith Jason personally involved in project oversight, clients have a direct connection to the person responsible for delivering the work.",
-            "alt": "Residential construction work in progress by Construction Company."
-          },
-          {
-            "number": "02",
-            "title": "Remodeling & Renovation",
-            "description": "Transform what already exists.\n\nConstruction Company approaches renovations with the same level of attention as new construction, adapting existing spaces to better serve the way clients want to live, use, or invest in their property.\n\nFrom focused improvements to more extensive transformations, each project begins with an evaluation of the existing property and a clear understanding of the desired result.\n\nThe goal is not simply to make something look different, but to deliver thoughtful solutions, quality finishes, and improvements that feel considered as part of the property as a whole.",
-            "alt": "Residential remodeling and renovation work by Construction Company."
-          },
-          {
-            "number": "03",
-            "title": "Custom Pools & Jacuzzis",
-            "description": "Designed for the property. Built for the experience.\n\nPools and jacuzzis are a core area of Construction Company's hands-on experience.\n\nEach project is approached as part of the property itself, considering how the new space will connect with its surroundings, how it will be used, and the level of finish expected by the client.\n\nFrom planning and construction through the finishing details, the focus remains on creating a result that combines function, craftsmanship, and thoughtful execution.",
-            "alt": "Custom pool work by Construction Company."
-          },
-          {
-            "number": "04",
-            "title": "Property Care & Maintenance",
-            "description": "Care that continues beyond construction.\n\nConstruction Company provides ongoing property care and maintenance for owners who want a reliable point of contact when their property requires attention.\n\nNeeds are evaluated individually, allowing the company to coordinate practical solutions based on the property and the work required rather than forcing every client into the same maintenance package.\n\nFor owners who live abroad or spend extended periods away from their property, this provides continuity with a team already familiar with construction, renovation, and the long-term needs of the property.",
-            "alt": "Interior ceiling and finish details at a property cared for by Construction Company."
-          }
-        ]
-      },
-    poolExpertise: {
-      eyebrow: "Custom Pools & Jacuzzis",
-      headline: "Designed for the property. Built for the experience.",
-      body: "Pools and jacuzzis are a core area of Construction Company's hands-on experience.\n\nEach project is approached as part of the property itself, considering how the new space will connect with its surroundings, how it will be used, and the level of finish expected by the client.",
-      statement: "From planning and construction through the finishing details, the focus remains on creating a result that combines function, craftsmanship, and thoughtful execution."
+      title: 'Services',
+      intro: 'Choose a service to see what it covers.',
+      ask: 'Ask about this on WhatsApp',
+      list: [
+        { key: 'construction', title: 'Luxury construction', lead: 'Built with purpose. Managed with care.', body: 'From initial planning through construction and final finishes, each residential project is approached individually, with clear communication throughout. Jason is personally involved in project oversight, so you deal directly with the person responsible for the work.', alt: 'Residential construction work in progress.', topic: 'building a new home' },
+        { key: 'remodel', title: 'Remodeling and renovation', lead: 'Transform what already exists.', body: 'Renovations get the same attention as new construction. Each one starts by assessing the existing property and agreeing on the result you want, from focused improvements to larger transformations.', alt: 'Residential remodeling and renovation work.', topic: 'a remodel' },
+        { key: 'pools', title: 'Custom pools and jacuzzis', lead: 'Designed for the property. Built for the experience.', body: 'Pools and jacuzzis are a core part of the company’s hands-on experience. Each one is planned as part of the property: how it meets its surroundings, how it will be used and the finish you expect.', alt: 'Custom pool work.', topic: 'a pool or jacuzzi' },
+        { key: 'care', title: 'Property care and maintenance', lead: 'Care that continues beyond construction.', body: 'Ongoing care for owners who want a reliable contact when the property needs attention. Needs are assessed one by one, with no fixed package, by a team that already knows construction and renovation.', alt: 'Interior ceiling and finish details at a cared-for property.', topic: 'maintaining a property' },
+      ],
     },
-    whyCompany: {
-      eyebrow: 'Why Construction Company',
-      headline: 'High standards, clear communication and local care.',
-      intro: "Trust, quality, solutions, creativity, and communication guide the work.",
-      items: [
-        {
-          "n": "01",
-          "title": "12 Years of Hands-On Experience",
-          "description": "Jason's experience was built on site, progressing from hands-on construction work to personally overseeing projects today."
-        },
-        {
-          "n": "02",
-          "title": "Personal Project Oversight",
-          "description": "Jason remains directly involved in the projects Construction Company takes on, providing clients with a clear point of responsibility throughout the work."
-        },
-        {
-          "n": "03",
-          "title": "Quality & Creative Solutions",
-          "description": "Every property presents different challenges. The approach combines quality workmanship with practical and creative solutions tailored to each project."
-        },
-        {
-          "n": "04",
-          "title": "Clear Communication & Trust",
-          "description": "Clear communication is treated as part of the work itself, helping clients understand the process, decisions, and progress of their project."
-        }
-      ]
+    pools: {
+      title: 'How a pool gets built',
+      lead: 'Photos from different jobs, in the order a pool is built.',
+      body: 'Each pool is planned with the property: how it meets the terrace, how it will be used and the level of finish expected.',
+      stages: {
+        'piscina-formaleta': 'Formwork',
+        'piscina-armadura': 'Rebar',
+        'jacuzzi-formaleta': 'Concrete pour',
+        'piscina-impermeabilizar': 'Waterproofing',
+        'piscina-enchapando': 'Tiling',
+        'piscina-enchapada': 'Tiling done',
+        'piscina-infinita-casi-lista': 'Edges and filling',
+        'piscina-infinita-atardecer': 'Finished',
+        'piscina-jacuzzi-noche': 'Lighting',
+        'casa-infinita-jacuzzi': 'Handed over',
+      },
+      pendingNote: 'Local preview only: these photos still need the client’s confirmation.',
     },
     approach: {
-      eyebrow: 'How We Work',
-      headline: 'A personal, transparent path from conversation to completion.',
+      title: 'How we work',
+      lead: 'A personal, transparent path from conversation to completion.',
       phases: [
-        {
-          "n": "01",
-          "title": "Initial Consultation",
-          "body": "Every project starts with a conversation.\n\nWe begin by understanding the property, the client's goals, priorities, and the general scope of the project. This first conversation allows us to establish a clear starting point and determine the next steps."
-        },
-        {
-          "n": "02",
-          "title": "Site Visit & Preliminary Estimate",
-          "body": "Understanding the project on site.\n\nOnce the initial scope is understood, we visit the property to evaluate the existing conditions and better understand what the project will require.\n\nBased on this assessment, we can provide a preliminary estimate before moving into the detailed proposal."
-        },
-        {
-          "n": "03",
-          "title": "Formal Proposal",
-          "body": "A clear scope before the work begins.\n\nAfter evaluating the project, we prepare a formal proposal based on the defined scope and requirements.\n\nThis gives the client a clearer understanding of the work being considered before proceeding to planning and execution."
-        },
-        {
-          "n": "04",
-          "title": "Design & Planning",
-          "body": "Turning the scope into a plan.\n\nWith the project defined, we move into the planning required for execution, coordinating the design, technical considerations, and project requirements according to the nature of the work.\n\nThe objective is to establish a clear path forward before construction begins."
-        },
-        {
-          "n": "05",
-          "title": "Construction & Oversight",
-          "body": "The plan becomes reality.\n\nOnce the project is ready to move forward, construction begins with attention to quality, execution, and communication throughout the process.\n\nJason remains personally involved in project oversight, helping maintain a direct connection between the client, the decisions being made, and the work taking place on site."
-        },
-        {
-          "n": "06",
-          "title": "Delivery & Follow-Up",
-          "body": "Our involvement doesn't have to end at delivery.\n\nOnce the work is completed, the project moves through final review and delivery.\n\nWhen the property requires continued attention afterward, Construction Company can remain involved through follow-up, property care, and maintenance according to the client's needs."
-        }
-      ]
+        { n: '01', title: 'Initial consultation', body: 'Every project starts with a conversation about the property, your goals, priorities and the general scope.' },
+        { n: '02', title: 'Site visit and preliminary estimate', body: 'We visit the property, assess existing conditions and give a preliminary estimate before the detailed proposal.' },
+        { n: '03', title: 'Formal proposal', body: 'A clear scope before the work begins, so you know what is being considered before planning.' },
+        { n: '04', title: 'Design and planning', body: 'Design, technical requirements and coordination are settled before construction starts.' },
+        { n: '05', title: 'Construction and oversight', body: 'Work begins with attention to quality and communication. Jason stays personally involved on site.' },
+        { n: '06', title: 'Delivery and follow-up', body: 'Final review and handover. If the property needs it afterwards, we stay on for care and maintenance.' },
+      ],
     },
     remoteOwners: {
-      eyebrow: 'Remote Owners & Investors',
-      headline: "Your property is in Costa Rica. You don't always have to be.",
-      body: "Owning, building, or investing in property from another country requires more than quality construction. It requires communication, visibility, and someone you can trust on the ground.\n\nConstruction Company works with homeowners, investors, vacation rental owners, developers, and property managers who need a reliable local point of contact for their projects and properties in Costa Rica.\n\nWith direct project oversight and clear communication throughout the process, our goal is to help clients stay informed and confident in the decisions being made, even when they cannot be physically present.\n\nAnd when construction is complete, that relationship can continue through property care and maintenance whenever needed.",
-      statement: "Based in Costa Rica. Building and caring for exceptional properties nationwide."
+      title: 'Your property is in Costa Rica. You don’t always have to be.',
+      body: 'Building or investing from another country takes more than good construction. It takes communication, visibility and someone you can trust on the ground. With direct oversight and clear updates, you stay informed even when you can’t be there.',
+      who: ['Homeowners', 'Investors', 'Vacation rental owners', 'Developers', 'Property managers'],
+      whoLabel: 'Who we work with',
+      statement: 'When construction ends, the relationship can continue through property care and maintenance.',
+      alt: 'Finished outdoor area at Carabao Villa in Uvita.',
     },
-    companyStory: {
-      eyebrow: 'Company Story',
-      headline: "Built from the ground up.",
-      intro: "Jason Cascante began his career in construction where the work happens: on site, starting as a laborer and learning the trade from the ground up.\n\nOver the next 12 years, he worked his way forward through hands-on experience, developing his expertise across remodeling, custom pools, jacuzzis, detailed finishes, and residential construction.\n\nThat experience eventually led him to establish Construction Company with a straightforward philosophy: earn trust through quality work, clear communication, creative solutions, and personal responsibility.\n\nToday, Jason remains directly involved in the projects the company takes on, personally overseeing the work and bringing more than a decade of practical construction experience to every project.\n\nFor clients, that means working with someone who understands construction not only from plans and estimates, but from years spent doing the work itself.",
-      placeholders: [
-        { label: 'Founder name to be added' },
-        { label: 'Founder biography to be added' },
-        { label: 'Experience details to be confirmed' },
-        { label: 'Pool construction background to be added' },
-        { label: 'Connection to Uvita to be added' },
-        { label: 'Personal work philosophy to be added' }
-      ]
+    story: {
+      title: 'Built from the ground up.',
+      paragraphs: [
+        'Jason Cascante began in construction where the work happens: on site, starting as a laborer and learning the trade from the ground up.',
+        'Over the next 12 years he developed his expertise in remodeling, custom pools, jacuzzis, detailed finishes and residential construction.',
+        'That experience led him to found the company with a straightforward idea: earn trust through quality work, clear communication, creative solutions and personal responsibility.',
+        'Today he remains directly involved in the projects the company takes on. For clients, that means working with someone who knows construction from years of doing the work itself.',
+      ],
     },
-    location: {
-      headline: "Building throughout Costa Rica.",
-      body: "Construction Company serves homeowners, investors, developers, and property managers across Costa Rica.\n\nEvery project is evaluated individually based on its location, scope, and requirements, allowing us to bring the same focus on quality, communication, and personal oversight wherever the work takes us."
-    },
-    finalCta: {
-      headline: 'Let’s talk about your property.',
-      body: 'Tell us what you’re planning, building or looking to improve.',
-      cta: 'Discuss Your Project'
+    builder: {
+      title: 'What needs doing?',
+      lead: 'Choose the job and we’ll write the first WhatsApp message for you. You can edit it before sending.',
+      jobsLabel: 'Type of job',
+      jobs: [
+        { key: 'build', label: 'Build a home', hint: 'From planning to finishes.', topic: 'building a new home' },
+        { key: 'remodel', label: 'Remodel', hint: 'We start by assessing what is there.', topic: 'a remodel' },
+        { key: 'pool', label: 'Make a pool or jacuzzi', hint: 'Planned together with the terrace.', topic: 'a pool or jacuzzi' },
+        { key: 'care', label: 'Maintain a property', hint: 'Based on what the house needs.', topic: 'maintaining a property' },
+      ],
+      placeLabel: 'Where is the property? (optional)',
+      placeHint: 'For example: Uvita, Manuel Antonio',
+      abroadLabel: 'I live outside Costa Rica',
+      preview: 'Your message',
+      send: 'Open in WhatsApp',
+      orWrite: 'Or write to us directly',
+      message: ({ topic, place, abroad }) => [
+        `Hello ${BRAND}. I would like to talk about ${topic}`,
+        place ? ` in ${place}` : ' in Costa Rica',
+        '.',
+        abroad ? ' I live outside Costa Rica.' : '',
+      ].join(''),
     },
     footer: {
-      desc: "Luxury Construction & Property Care in Costa Rica",
-      location: "Costa Rica · Nationwide service",
+      desc: 'Construction, remodeling, pools and property care in Costa Rica.',
+      location: 'Costa Rica, nationwide service',
       explore: 'Explore',
-      services: 'Services',
       contact: 'Contact',
-      copyright: 'Construction Company'
+      provisional: 'Provisional logo: the final vector version is pending.',
     },
     accessibility: {
-        "openMenu": "Open menu",
-        "closeMenu": "Close menu",
-        "switchToLight": "Switch to Light Mode",
-        "switchToDark": "Switch to Dark Mode",
-        "changeToEnglish": "Change language to English",
-        "changeToSpanish": "Change language to Spanish",
-        "skipToMain": "Skip to main content",
-        "imageHero": "Carabao Villa in Uvita featuring pool and finish work by Construction Company.",
-        "imagePool": "Custom pool work by Construction Company.",
-        "imageVanity": "Warm wood vanity detail",
-        "imageVillaPool": "Villa with infinity pool at dusk",
-        "imageForest": "Costa Rica rainforest canopy",
-        "imageMeeting": "Team reviewing project plans",
-        "langEn": "EN",
-        "langEs": "ES",
-        "altImagePool": "Custom pool work by Construction Company.",
-        "altImageRemotePrimary": "Finished outdoor area at Carabao Villa in Uvita.",
-        "altImageRemoteSecondary": "Interior property care and maintenance work by Construction Company.",
-        "altImageFounder": "Jason Cascante, founder of Construction Company.",
-        "imageConstruction": "Residential construction work in progress by Construction Company.",
-        "imageTeam": "Construction Company team working on site."
-      }
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
+      mainNav: 'Main',
+      switchToLight: 'Switch to light mode',
+      switchToDark: 'Switch to dark mode',
+      changeToEnglish: 'Change language to English',
+      changeToSpanish: 'Change language to Spanish',
+      language: 'Language',
+      skipToMain: 'Skip to main content',
+      home: `${BRAND}, home`,
+      langEn: 'EN',
+      langEs: 'ES',
+    },
   },
   es: {
+    brand: BRAND,
     seo: {
-      title: "Construction Company | Construcción de Alto Nivel y Cuidado de Propiedades en Costa Rica",
-      description: "Construcción de alto nivel, remodelación, piscinas y jacuzzis personalizados, y cuidado y mantenimiento de propiedades en todo Costa Rica.",
-      imageAlt: "Proyecto e identidad de marca de Construction Company en Costa Rica."
-    },
-    header: {
-      company: 'Construction',
-      descriptor: 'Company'
+      title: `${BRAND} | Construcción, piscinas y cuidado de propiedades en Costa Rica`,
+      description: 'Construcción de alto nivel, remodelación, piscinas y jacuzzis personalizados, y cuidado y mantenimiento de propiedades en todo Costa Rica.',
+      imageAlt: `Proyecto e identidad de marca de ${BRAND} en Costa Rica.`,
     },
     navigation: [
       { label: 'Proyectos', href: '#projects' },
       { label: 'Servicios', href: '#services' },
-      { label: 'Nuestro enfoque', href: '#approach' },
-      { label: 'Nosotros', href: '#about' },
+      { label: 'Piscinas', href: '#pool-expertise' },
+      { label: 'Proceso', href: '#approach' },
+      { label: 'Propietarios en el exterior', href: '#remote-owners' },
+      { label: 'Jason', href: '#about' },
       { label: 'Contacto', href: '#contact' },
     ],
     contact: {
-      emailSubject: 'Consulta de proyecto — Construction Company',
-      whatsappMessage: 'Hola Construction Company, quisiera conversar sobre un proyecto o una propiedad en Costa Rica. ¿Podemos hablar sobre los próximos pasos?',
-      whatsappLabel: 'Hablemos de su proyecto por WhatsApp (se abre en una pestaña nueva)'
+      emailSubject: `Consulta de proyecto, ${BRAND}`,
+      whatsappMessage: `Hola ${BRAND}, quisiera conversar sobre un proyecto o una propiedad en Costa Rica.`,
+      whatsappLabel: 'Hablemos por WhatsApp (se abre en una pestaña nueva)',
+      newTab: '(se abre en una pestaña nueva)',
     },
     hero: {
-      eyebrow: 'Costa Rica · Diseño · Construcción · Cuidado',
-      headline: [
-        { text: 'Construya. Transforme.', br: true },
-        { text: 'Cuide', br: true },
-        { text: 'Propiedades', br: true },
-        { text: 'Excepcionales', accent: true, br: false },
-        { text: '.', br: false }
-      ],
-      supporting: "Construcción, remodelación, piscinas personalizadas y cuidado de propiedades en todo Costa Rica, respaldados por 12 años de experiencia práctica, supervisión personal y comunicación clara de principio a fin.",
-      ctaDiscuss: 'Hablemos de su proyecto',
-      ctaView: 'Ver proyectos seleccionados',
-      trustMarkers: [
-        "12 años de experiencia práctica de Jason",
-        "Supervisión personal de proyectos",
-        "Comunicación clara de principio a fin"
-      ]
+      top: 'Construcción, piscinas y cuidado de propiedades en',
+      giant: 'Costa Rica',
+      subtitle: 'Construimos, remodelamos, hacemos piscinas y cuidamos casas en todo el país, con la supervisión personal de Jason Cascante.',
+      cta: 'Hablemos por WhatsApp',
+      secondary: 'Ver proyectos',
+      photo: 'Carabao Villa, Uvita. Nuestro trabajo: la piscina y los acabados.',
     },
-    capabilities: [
-        "Construcción de Alto Nivel",
-        "Remodelación y Renovación",
-        "Piscinas y Jacuzzis Personalizados",
-        "Cuidado y Mantenimiento de Propiedades"
+    statement: {
+      text: 'Un solo socio local, desde la primera conversación hasta el cuidado de la casa terminada. Jason Cascante supervisa en persona los proyectos que toma la empresa.',
+      facts: [
+        { value: '12 años', label: 'de experiencia práctica de Jason en obra' },
+        { value: 'Cuatro oficios', label: 'construcción, remodelación, piscinas y mantenimiento' },
+        { value: 'Todo el país', label: 'proyectos en cualquier parte de Costa Rica' },
       ],
+    },
     projects: {
-      eyebrow: 'Proyectos Seleccionados',
-      headline: 'Espacios definidos por la visión, el lugar y el propósito.',
-      body: "Una selección de trabajos de Construction Company que incluye construcción desde cero, piscinas, acabados y proyectos residenciales en Costa Rica.",
-      list: [
-        {
-          "title": "Casa Dapezi",
-          "meta": "Manuel Antonio · Construcción Residencial Desde Cero · En Proceso",
-          "alt": "Casa Dapezi en construcción en Manuel Antonio durante su construcción residencial desde cero."
-        },
-        {
-          "title": "Carabao Villa",
-          "meta": "Uvita · Piscina y Acabados · Terminado",
-          "alt": "Carabao Villa en Uvita con trabajos de piscina y acabados realizados por Construction Company."
-        },
-        {
-          "title": "Residencia Privada — Las Olas",
-          "meta": "Dominicalito · Construcción Residencial Desde Cero · Terminada",
-          "alt": "Vista durante la construcción de la residencia en Las Olas, Dominicalito, un proyecto de Construction Company terminado y construido desde cero."
-        }
-      ]
+      title: 'Proyectos',
+      intro: 'Tres obras con fotos confirmadas. Elija una para ver sus fotos.',
+      view: 'Ver fotos',
+      viewCount: (n) => (n === 1 ? 'Ver la foto' : `Ver ${n} fotos`),
+      list: {
+        carabao: { name: 'Carabao Villa', place: 'Uvita', scope: 'Piscina y acabados', status: 'Terminado', note: 'Hicimos la piscina y los acabados. La casa ya existía; no la construimos nosotros.' },
+        dapezi: { name: 'Casa Dapezi', place: 'Manuel Antonio', scope: 'Casa desde cero', status: 'En proceso', note: 'Casa nueva en construcción. Por ahora, una foto de la formaleta.' },
+        lasOlas: { name: 'Las Olas', place: 'Dominicalito', scope: 'Residencia privada desde cero', status: 'Terminada', note: 'La foto es de la etapa de obra.' },
+      },
     },
-    trustedPartner: {
-      eyebrow: 'Un socio local de confianza',
-      headline: 'Un solo socio local de confianza, desde la construcción hasta el cuidado a largo plazo.',
-      body: "Jason Cascante supervisa personalmente los proyectos, con un enfoque en confianza, calidad, soluciones creativas y comunicación clara.",
-      principles: [
-        {
-          "title": "12 años de experiencia práctica",
-          "body": "La experiencia de Jason se construyó directamente en obra, avanzando desde el trabajo práctico en construcción hasta la supervisión personal de proyectos en la actualidad."
-        },
-        {
-          "title": "Supervisión personal de proyectos",
-          "body": "Jason se mantiene directamente involucrado en los proyectos de Construction Company, brindando a los clientes un punto claro de responsabilidad durante el desarrollo del trabajo."
-        },
-        {
-          "title": "Calidad y soluciones creativas",
-          "body": "Cada propiedad presenta retos diferentes. El enfoque combina trabajo de calidad con soluciones prácticas y creativas adaptadas a cada proyecto."
-        },
-        {
-          "title": "Comunicación clara y confianza",
-          "body": "La comunicación clara se considera parte del trabajo, ayudando a los clientes a comprender el proceso, las decisiones y el avance de su proyecto."
-        }
-      ]
+    carabao: {
+      title: 'Carabao Villa, Uvita',
+      lead: 'Piscina y acabados de una villa existente.',
+      body: 'Hicimos la piscina y los acabados de esta villa en Uvita. La casa ya estaba en pie cuando llegamos. Arrastre la tira o use las flechas para recorrerla.',
+      ctaWhatsapp: 'Consultar por una piscina',
+      ctaProjects: 'Otros proyectos',
+    },
+    carousel: {
+      label: 'Fotos',
+      prev: 'Fotos anteriores',
+      next: 'Fotos siguientes',
+      open: 'Abrir foto',
+      hint: 'Arrastre, deslice o use las flechas del teclado',
+    },
+    lightbox: {
+      label: 'Visor de fotos',
+      close: 'Cerrar',
+      prev: 'Foto anterior',
+      next: 'Foto siguiente',
+      of: 'de',
+      pending: 'Pendiente de confirmar con el cliente. No se publica.',
     },
     services: {
-        "eyebrow": "Servicios",
-        "headline": "Experiencia integral para propiedades excepcionales.",
-        "list": [
-          {
-            "number": "01",
-            "title": "Construcción de Alto Nivel",
-            "description": "Construido con propósito. Ejecutado con cuidado.\n\nDesde la planificación inicial hasta la construcción y los acabados finales, Construction Company desarrolla proyectos residenciales con un enfoque en calidad, comunicación y atención al detalle.\n\nCada proyecto se aborda de manera individual, coordinando el trabajo necesario para convertir la visión del cliente en realidad y manteniendo una comunicación clara durante todo el proceso.\n\nCon Jason involucrado personalmente en la supervisión de los proyectos, los clientes mantienen una conexión directa con la persona responsable de ejecutar el trabajo.",
-            "alt": "Trabajo de construcción residencial en proceso realizado por Construction Company."
-          },
-          {
-            "number": "02",
-            "title": "Remodelación y Renovación",
-            "description": "Transformamos lo que ya existe.\n\nConstruction Company aborda las remodelaciones con el mismo nivel de atención que una construcción nueva, adaptando espacios existentes a la manera en que sus propietarios desean vivir, utilizar o invertir en su propiedad.\n\nDesde mejoras específicas hasta transformaciones de mayor alcance, cada proyecto comienza con una evaluación de la propiedad existente y una comprensión clara del resultado que se desea alcanzar.\n\nEl objetivo no es simplemente hacer que un espacio luzca diferente, sino aportar soluciones bien pensadas, acabados de calidad y mejoras que se integren naturalmente con la propiedad en su conjunto.",
-            "alt": "Trabajo de remodelación y renovación residencial realizado por Construction Company."
-          },
-          {
-            "number": "03",
-            "title": "Piscinas y Jacuzzis Personalizados",
-            "description": "Diseñados para la propiedad. Construidos para disfrutarlos.\n\nLas piscinas y los jacuzzis forman parte de las principales áreas de experiencia práctica de Construction Company.\n\nCada proyecto se aborda como parte integral de la propiedad, considerando cómo el nuevo espacio se relacionará con su entorno, cómo será utilizado y el nivel de acabado esperado por el cliente.\n\nDesde la planificación y construcción hasta los detalles finales, el enfoque se mantiene en crear un resultado que combine funcionalidad, calidad de ejecución y atención al detalle.",
-            "alt": "Trabajo de piscina personalizada realizado por Construction Company."
-          },
-          {
-            "number": "04",
-            "title": "Cuidado y Mantenimiento de Propiedades",
-            "description": "El cuidado continúa después de la construcción.\n\nConstruction Company ofrece cuidado y mantenimiento de propiedades para propietarios que buscan un punto de contacto confiable cuando su propiedad requiere atención.\n\nCada necesidad se evalúa individualmente, permitiendo coordinar soluciones prácticas de acuerdo con la propiedad y el trabajo requerido, en lugar de limitar a todos los clientes a un mismo esquema de mantenimiento.\n\nPara propietarios que viven fuera del país o pasan largos períodos lejos de su propiedad, esto permite mantener continuidad con un equipo familiarizado con construcción, remodelación y las necesidades de la propiedad a largo plazo.",
-            "alt": "Detalles de cielo raso y acabados interiores en una propiedad atendida por Construction Company."
-          }
-        ]
-      },
-    poolExpertise: {
-      eyebrow: "Piscinas y Jacuzzis Personalizados",
-      headline: "Diseñados para la propiedad. Construidos para disfrutarlos.",
-      body: "Las piscinas y los jacuzzis forman parte de las principales áreas de experiencia práctica de Construction Company.\n\nCada proyecto se aborda como parte integral de la propiedad, considerando cómo el nuevo espacio se relacionará con su entorno, cómo será utilizado y el nivel de acabado esperado por el cliente.",
-      statement: "Desde la planificación y construcción hasta los detalles finales, el enfoque se mantiene en crear un resultado que combine funcionalidad, calidad de ejecución y atención al detalle."
+      title: 'Servicios',
+      intro: 'Elija un servicio para ver qué incluye.',
+      ask: 'Consultar por WhatsApp',
+      list: [
+        { key: 'construction', title: 'Construcción de alto nivel', lead: 'Construido con propósito. Ejecutado con cuidado.', body: 'Desde la planificación hasta la construcción y los acabados, cada proyecto residencial se aborda de forma individual y con comunicación clara. Jason participa en la supervisión, así que usted trata directamente con la persona responsable de la obra.', alt: 'Trabajo de construcción residencial en proceso.', topic: 'construir una casa nueva' },
+        { key: 'remodel', title: 'Remodelación y renovación', lead: 'Transformamos lo que ya existe.', body: 'Las remodelaciones reciben la misma atención que una obra nueva. Cada una empieza evaluando la propiedad existente y acordando el resultado que usted busca, desde mejoras puntuales hasta cambios de mayor alcance.', alt: 'Trabajo de remodelación y renovación residencial.', topic: 'una remodelación' },
+        { key: 'pools', title: 'Piscinas y jacuzzis personalizados', lead: 'Diseñados para la propiedad. Construidos para disfrutarlos.', body: 'Las piscinas y los jacuzzis son parte central de la experiencia práctica de la empresa. Cada uno se piensa como parte de la propiedad: cómo se relaciona con su entorno, cómo se va a usar y el acabado que usted espera.', alt: 'Trabajo de piscina personalizada.', topic: 'una piscina o un jacuzzi' },
+        { key: 'care', title: 'Cuidado y mantenimiento de propiedades', lead: 'El cuidado continúa después de la construcción.', body: 'Cuidado continuo para propietarios que buscan un contacto confiable cuando la propiedad necesita atención. Cada necesidad se evalúa por separado, sin paquetes fijos, con un equipo que ya conoce la construcción y la remodelación.', alt: 'Detalles de cielo raso y acabados en una propiedad atendida.', topic: 'el mantenimiento de una propiedad' },
+      ],
     },
-    whyCompany: {
-      eyebrow: 'Por qué Construction Company',
-      headline: 'Altos estándares, comunicación clara y cuidado local.',
-      intro: "La confianza, la calidad, las soluciones, la creatividad y la comunicación guían el trabajo.",
-      items: [
-        {
-          "n": "01",
-          "title": "12 años de experiencia práctica",
-          "description": "La experiencia de Jason se construyó directamente en obra, avanzando desde el trabajo práctico en construcción hasta la supervisión personal de proyectos en la actualidad."
-        },
-        {
-          "n": "02",
-          "title": "Supervisión personal de proyectos",
-          "description": "Jason se mantiene directamente involucrado en los proyectos de Construction Company, brindando a los clientes un punto claro de responsabilidad durante el desarrollo del trabajo."
-        },
-        {
-          "n": "03",
-          "title": "Calidad y soluciones creativas",
-          "description": "Cada propiedad presenta retos diferentes. El enfoque combina trabajo de calidad con soluciones prácticas y creativas adaptadas a cada proyecto."
-        },
-        {
-          "n": "04",
-          "title": "Comunicación clara y confianza",
-          "description": "La comunicación clara se considera parte del trabajo, ayudando a los clientes a comprender el proceso, las decisiones y el avance de su proyecto."
-        }
-      ]
+    pools: {
+      title: 'Así se hace una piscina',
+      lead: 'Fotos de distintas obras, en el orden en que se construye una piscina.',
+      body: 'Cada piscina se planea con la propiedad: cómo se une a la terraza, cómo se va a usar y el nivel de acabado esperado.',
+      stages: {
+        'piscina-formaleta': 'Formaleta',
+        'piscina-armadura': 'Armadura de varilla',
+        'jacuzzi-formaleta': 'Concreto colado',
+        'piscina-impermeabilizar': 'Impermeabilización',
+        'piscina-enchapando': 'Enchape',
+        'piscina-enchapada': 'Enchape terminado',
+        'piscina-infinita-casi-lista': 'Bordes y llenado',
+        'piscina-infinita-atardecer': 'Terminada',
+        'piscina-jacuzzi-noche': 'Iluminación',
+        'casa-infinita-jacuzzi': 'Entregada',
+      },
+      pendingNote: 'Vista local: estas fotos aún necesitan la confirmación del cliente.',
     },
     approach: {
-      eyebrow: 'Cómo Trabajamos',
-      headline: 'Un camino personal y transparente, desde la conversación hasta la finalización.',
+      title: 'Cómo trabajamos',
+      lead: 'Un camino personal y transparente, desde la conversación hasta la entrega.',
       phases: [
-        {
-          "n": "01",
-          "title": "Consulta Inicial",
-          "body": "Todo proyecto comienza con una conversación.\n\nComenzamos por conocer la propiedad, los objetivos del cliente, sus prioridades y el alcance general del proyecto. Esta primera conversación nos permite establecer un punto de partida claro y determinar los siguientes pasos."
-        },
-        {
-          "n": "02",
-          "title": "Visita y Estimación Preliminar",
-          "body": "Entendiendo el proyecto directamente en el sitio.\n\nUna vez definido el alcance inicial, visitamos la propiedad para evaluar las condiciones existentes y comprender mejor lo que requerirá el proyecto.\n\nA partir de esta evaluación podemos proporcionar una estimación preliminar antes de avanzar hacia la propuesta detallada."
-        },
-        {
-          "n": "03",
-          "title": "Propuesta Formal",
-          "body": "Un alcance claro antes de comenzar.\n\nDespués de evaluar el proyecto, preparamos una propuesta formal basada en el alcance y los requerimientos definidos.\n\nEsto permite que el cliente tenga una visión más clara del trabajo contemplado antes de avanzar hacia la planificación y ejecución."
-        },
-        {
-          "n": "04",
-          "title": "Diseño y Planificación",
-          "body": "Convertimos el alcance en un plan.\n\nCon el proyecto definido, avanzamos hacia la planificación necesaria para su ejecución, coordinando el diseño, las consideraciones técnicas y los requerimientos del proyecto de acuerdo con la naturaleza del trabajo.\n\nEl objetivo es establecer una ruta clara antes de comenzar la construcción."
-        },
-        {
-          "n": "05",
-          "title": "Construcción y Supervisión",
-          "body": "El plan se convierte en realidad.\n\nUna vez que el proyecto está listo para avanzar, comienza la construcción con atención a la calidad, la ejecución y la comunicación durante todo el proceso.\n\nJason se mantiene involucrado personalmente en la supervisión del proyecto, ayudando a mantener una conexión directa entre el cliente, las decisiones que se toman y el trabajo que se desarrolla en obra."
-        },
-        {
-          "n": "06",
-          "title": "Entrega y Seguimiento",
-          "body": "Nuestro trabajo no necesariamente termina con la entrega.\n\nUna vez finalizados los trabajos, el proyecto pasa por su revisión final y entrega.\n\nCuando la propiedad requiere atención posterior, Construction Company puede continuar involucrada mediante seguimiento, cuidado y mantenimiento de acuerdo con las necesidades del cliente."
-        }
-      ]
+        { n: '01', title: 'Consulta inicial', body: 'Todo proyecto empieza con una conversación sobre la propiedad, sus objetivos, prioridades y el alcance general.' },
+        { n: '02', title: 'Visita y estimación preliminar', body: 'Visitamos la propiedad, evaluamos las condiciones existentes y damos una estimación preliminar antes de la propuesta detallada.' },
+        { n: '03', title: 'Propuesta formal', body: 'Un alcance claro antes de empezar, para que sepa qué se está considerando antes de planificar.' },
+        { n: '04', title: 'Diseño y planificación', body: 'Se definen el diseño, los requisitos técnicos y la coordinación antes de iniciar la obra.' },
+        { n: '05', title: 'Construcción y supervisión', body: 'La obra arranca con atención a la calidad y a la comunicación. Jason sigue involucrado en persona.' },
+        { n: '06', title: 'Entrega y seguimiento', body: 'Revisión final y entrega. Si la propiedad lo necesita después, seguimos con el cuidado y el mantenimiento.' },
+      ],
     },
     remoteOwners: {
-      eyebrow: 'Propietarios remotos e inversionistas',
-      headline: "Tu propiedad está en Costa Rica. Tú no siempre tienes que estarlo.",
-      body: "Tener, construir o invertir en una propiedad desde otro país requiere más que un trabajo de calidad. Requiere comunicación, visibilidad y alguien de confianza presente en Costa Rica.\n\nConstruction Company trabaja con propietarios, inversionistas, dueños de alquileres vacacionales, desarrolladores y administradores de propiedades que necesitan un punto de contacto local confiable para sus proyectos y propiedades en el país.\n\nMediante supervisión directa y comunicación clara durante el proceso, nuestro objetivo es que los clientes puedan mantenerse informados y seguros de las decisiones que se toman, incluso cuando no pueden estar físicamente presentes.\n\nY cuando la construcción termina, esa relación puede continuar mediante el cuidado y mantenimiento de la propiedad cuando sea necesario.",
-      statement: "En Costa Rica. Construyendo y cuidando propiedades excepcionales en todo el país."
+      title: 'Su propiedad está en Costa Rica. Usted no siempre tiene que estarlo.',
+      body: 'Construir o invertir desde otro país requiere más que buena construcción. Requiere comunicación, visibilidad y alguien de confianza en el sitio. Con supervisión directa y avances claros, usted se mantiene informado aunque no pueda estar presente.',
+      who: ['Propietarios', 'Inversionistas', 'Alquiler vacacional', 'Desarrolladores', 'Administradores de propiedades'],
+      whoLabel: 'Con quién trabajamos',
+      statement: 'Cuando termina la construcción, la relación puede seguir con el cuidado y el mantenimiento de la propiedad.',
+      alt: 'Área exterior terminada en Carabao Villa, Uvita.',
     },
-    companyStory: {
-      eyebrow: 'Historia de la empresa',
-      headline: "Construido desde los cimientos.",
-      intro: "Jason Cascante comenzó su carrera en la construcción desde donde realmente se aprende el oficio: en la obra, iniciando como peón y adquiriendo experiencia desde las bases.\n\nDurante los siguientes 12 años fue creciendo profesionalmente a través de la experiencia práctica, desarrollando conocimientos en remodelaciones, piscinas personalizadas, jacuzzis, acabados y construcción residencial.\n\nEse recorrido lo llevó posteriormente a fundar Construction Company bajo una filosofía sencilla: construir confianza mediante trabajo de calidad, comunicación clara, soluciones creativas y responsabilidad personal.\n\nActualmente, Jason continúa involucrándose directamente en los proyectos de la empresa, supervisando personalmente los trabajos y aportando más de una década de experiencia práctica en construcción a cada proyecto.\n\nPara sus clientes, esto significa trabajar con alguien que conoce la construcción no solamente desde los planos y las cotizaciones, sino desde años de experiencia directa en obra.",
-      placeholders: [
-        { label: 'Nombre del fundador pendiente' },
-        { label: 'Biografía del fundador pendiente' },
-        { label: 'Experiencia por confirmar' },
-        { label: 'Experiencia en construcción de piscinas pendiente' },
-        { label: 'Vínculo con Uvita pendiente' },
-        { label: 'Filosofía de trabajo personal pendiente' }
-      ]
+    story: {
+      title: 'Construido desde la base.',
+      paragraphs: [
+        'Jason Cascante empezó en la construcción donde ocurre el trabajo: en la obra, como peón, aprendiendo el oficio desde abajo.',
+        'Durante los siguientes 12 años desarrolló su experiencia en remodelación, piscinas, jacuzzis, acabados detallados y construcción residencial.',
+        'Esa experiencia lo llevó a fundar la empresa con una idea sencilla: ganarse la confianza con trabajo de calidad, comunicación clara, soluciones creativas y responsabilidad personal.',
+        'Hoy sigue directamente involucrado en los proyectos que toma la empresa. Para el cliente, eso significa trabajar con alguien que conoce la construcción por haberla hecho durante años.',
+      ],
     },
-    location: {
-      headline: "Construimos en todo Costa Rica.",
-      body: "Construction Company atiende a propietarios, inversionistas, desarrolladores y administradores de propiedades en todo Costa Rica.\n\nCada proyecto se evalúa individualmente según su ubicación, alcance y requerimientos, permitiéndonos mantener el mismo enfoque en calidad, comunicación y supervisión personal dondequiera que se desarrolle el trabajo."
-    },
-    finalCta: {
-      headline: 'Hablemos de su propiedad.',
-      body: 'Cuéntenos qué está planificando, construyendo o buscando mejorar.',
-      cta: 'Hablemos de su proyecto'
+    builder: {
+      title: '¿Qué hay que hacer?',
+      lead: 'Elija el trabajo y le escribimos el primer mensaje de WhatsApp. Puede editarlo antes de enviarlo.',
+      jobsLabel: 'Tipo de trabajo',
+      jobs: [
+        { key: 'build', label: 'Construir una casa', hint: 'Desde la planificación hasta los acabados.', topic: 'construir una casa nueva' },
+        { key: 'remodel', label: 'Remodelar', hint: 'Empezamos evaluando lo que ya existe.', topic: 'una remodelación' },
+        { key: 'pool', label: 'Hacer una piscina o jacuzzi', hint: 'Pensada junto con la terraza.', topic: 'una piscina o un jacuzzi' },
+        { key: 'care', label: 'Dar mantenimiento', hint: 'Según lo que la casa necesite.', topic: 'el mantenimiento de una propiedad' },
+      ],
+      placeLabel: '¿Dónde está la propiedad? (opcional)',
+      placeHint: 'Por ejemplo: Uvita, Manuel Antonio',
+      abroadLabel: 'Vivo fuera de Costa Rica',
+      preview: 'Su mensaje',
+      send: 'Abrir en WhatsApp',
+      orWrite: 'O escríbanos directamente',
+      message: ({ topic, place, abroad }) => [
+        `Hola, ${BRAND}. Quisiera conversar sobre ${topic}`,
+        place ? ` en ${place}` : ' en Costa Rica',
+        '.',
+        abroad ? ' Vivo fuera de Costa Rica.' : '',
+      ].join(''),
     },
     footer: {
-      desc: "Construcción de Alto Nivel y Cuidado de Propiedades en Costa Rica",
-      location: "Costa Rica · Servicio en todo el país",
+      desc: 'Construcción, remodelación, piscinas y cuidado de propiedades en Costa Rica.',
+      location: 'Costa Rica, servicio en todo el país',
       explore: 'Explorar',
-      services: 'Servicios',
       contact: 'Contacto',
-      copyright: 'Construction Company'
+      provisional: 'Logo provisional: falta la versión vectorial definitiva.',
     },
     accessibility: {
-        "openMenu": "Abrir menú",
-        "closeMenu": "Cerrar menú",
-        "switchToLight": "Cambiar a modo claro",
-        "switchToDark": "Cambiar a modo oscuro",
-        "changeToEnglish": "Cambiar idioma a inglés",
-        "changeToSpanish": "Cambiar idioma a español",
-        "skipToMain": "Saltar al contenido principal",
-        "imageHero": "Carabao Villa en Uvita con trabajos de piscina y acabados realizados por Construction Company.",
-        "imagePool": "Trabajo de piscina personalizada realizado por Construction Company.",
-        "imageVanity": "Detalle de tocador de madera cálida",
-        "imageVillaPool": "Villa con piscina infinita al anochecer",
-        "imageForest": "Dosel de la selva tropical de Costa Rica",
-        "imageMeeting": "Equipo revisando planos del proyecto",
-        "langEn": "EN",
-        "langEs": "ES",
-        "altImagePool": "Trabajo de piscina personalizada realizado por Construction Company.",
-        "altImageRemotePrimary": "Área exterior terminada de Carabao Villa en Uvita.",
-        "altImageRemoteSecondary": "Trabajo interior de cuidado y mantenimiento de propiedades realizado por Construction Company.",
-        "altImageFounder": "Jason Cascante, fundador de Construction Company.",
-        "imageConstruction": "Trabajo de construcción residencial en proceso realizado por Construction Company.",
-        "imageTeam": "Equipo de Construction Company trabajando en obra."
-      }
-  }
+      openMenu: 'Abrir menú',
+      closeMenu: 'Cerrar menú',
+      mainNav: 'Principal',
+      switchToLight: 'Cambiar a modo claro',
+      switchToDark: 'Cambiar a modo oscuro',
+      changeToEnglish: 'Cambiar idioma a inglés',
+      changeToSpanish: 'Cambiar idioma a español',
+      language: 'Idioma',
+      skipToMain: 'Saltar al contenido principal',
+      home: `${BRAND}, inicio`,
+      langEn: 'EN',
+      langEs: 'ES',
+    },
+  },
 };
 
 export default translations;
