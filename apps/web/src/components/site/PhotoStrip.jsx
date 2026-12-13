@@ -25,6 +25,7 @@ export default function PhotoStrip({ keys, labels = {}, captions = {}, ariaLabel
   const drag = useRef({ active: false, moved: false, x: 0, left: 0, v: 0, lastX: 0, lastT: 0, frame: 0 });
   const [dragging, setDragging] = useState(false);
   const [edges, setEdges] = useState({ start: true, end: false });
+  const [progress, setProgress] = useState(0);
 
   const items = keys.map((k) => {
     const p = img(k, language, '(min-width: 640px) 320px, 240px');
@@ -35,6 +36,8 @@ export default function PhotoStrip({ keys, labels = {}, captions = {}, ariaLabel
     const el = ref.current;
     if (!el) return;
     setEdges({ start: el.scrollLeft <= 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
+    const max = el.scrollWidth - el.clientWidth;
+    setProgress(max > 0 ? el.scrollLeft / max : 1);
   }, []);
 
   useEffect(() => {
@@ -155,8 +158,14 @@ export default function PhotoStrip({ keys, labels = {}, captions = {}, ariaLabel
         <Mask position="bottom" />
       </div>
       <div className="wrap mt-2 flex items-center justify-between gap-4">
-        <p className="text-[13px] opacity-70">{t('carousel.hint')}</p>
-        <div className="flex gap-2">
+        <div className="flex min-w-0 flex-1 items-center gap-4">
+          <span className="text-[13px] tabular-nums opacity-70">{t('carousel.count')(items.length)}</span>
+          <span aria-hidden="true" className="relative hidden h-px max-w-[220px] flex-1 overflow-hidden sm:block" style={{ backgroundColor: 'color-mix(in srgb, currentColor 20%, transparent)' }}>
+            <span className="absolute inset-y-0 left-0 w-full origin-left bg-current transition-transform duration-150" style={{ transform: `scaleX(${Math.max(0.08, progress)})` }} />
+          </span>
+          <p className="hidden text-[13px] opacity-70 md:block"><span className="lg:hidden">{t('carousel.hintTouch')}</span><span className="hidden lg:inline">{t('carousel.hint')}</span></p>
+        </div>
+        <div className="flex shrink-0 gap-2">
           <button type="button" onClick={() => step(-1)} disabled={edges.start} aria-label={t('carousel.prev')} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-soft transition hover:border-strong disabled:opacity-30">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </button>

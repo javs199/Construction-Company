@@ -30,7 +30,7 @@ export default function StatementProjects() {
     <>
       <div className="relative md:h-[200vh]" data-band>
         <section id="trusted-partner" className="band overflow-hidden md:sticky md:top-0 md:h-[100svh]" aria-label={t('brand')}>
-          <div className="wrap flex h-full flex-col justify-center py-24 md:py-16">
+          <div className="wrap flex h-full flex-col justify-center pb-16 pt-20 md:py-16">
             <p className="max-w-[1100px] font-display text-[clamp(1.6rem,3.1vw,3.1rem)] font-light leading-[1.3] tracking-[-0.015em] lg:pl-[18%]">
               {t('statement.text')}
             </p>

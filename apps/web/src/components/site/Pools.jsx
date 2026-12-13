@@ -26,7 +26,7 @@ export default function Pools() {
         </div>
       ) : (
         <div className="wrap mt-10">
-          <img src={PUBLISHED.pools} width="1280" height="960" alt={t('services.list')[2].alt} loading="lazy" decoding="async" className="aspect-[16/9] w-full rounded-lg object-cover" />
+          <img src={PUBLISHED.pools} width="1280" height="960" alt={t('services.list')[2].alt} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover object-[60%_80%] md:aspect-[16/9]" />
         </div>
       )}
     </section>

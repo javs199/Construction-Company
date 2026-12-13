@@ -22,7 +22,7 @@ export function RemoteOwners() {
           <p className="mt-10 max-w-lg border-l-2 pl-5 font-display text-[clamp(1.2rem,1.7vw,1.5rem)] leading-snug" style={{ borderColor: 'var(--tp-accent)' }}>{t('remoteOwners.statement')}</p>
         </div>
         <div className="lg:col-span-6">
-          <img src={PUBLISHED.remoteOwners} width="1301" height="865" alt={t('remoteOwners.alt')} loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-lg object-cover md:aspect-[4/3] lg:aspect-[4/5]" />
+          <img src={PUBLISHED.remoteOwners} width="1301" height="865" alt={t('remoteOwners.alt')} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover lg:aspect-[4/5]" />
         </div>
       </div>
     </section>
@@ -133,7 +133,7 @@ export function Footer() {
         </div>
         <nav aria-label={t('footer.explore')} className="md:col-span-3">
           <h2 className="text-[14px] font-medium" style={{ color: 'var(--footer-muted)' }}>{t('footer.explore')}</h2>
-          <ul className="mt-3">
+          <ul className="mt-3 grid grid-cols-2 gap-x-6 md:block">
             {Array.isArray(nav) && nav.map((n) => (
               <li key={n.href}><a href={n.href} className="inline-flex min-h-[40px] items-center text-[15px] hover:text-[#C8AD78]">{n.label}</a></li>
             ))}

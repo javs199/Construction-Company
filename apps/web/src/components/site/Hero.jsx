@@ -4,13 +4,14 @@ import { waHref } from '@/lib/whatsapp';
 import { img } from '@/data/photos';
 import { NewTab } from './Controls';
 
-// Velar: titular enorme sobre la foto, sin preloader. La foto es de Carabao Villa,
-// donde la empresa hizo la piscina y los acabados (el pie de foto lo dice).
+// Velar: titular de gran formato sobre la foto, sin preloader. El hero es siempre
+// oscuro (data-band), en tema claro u oscuro: velos solo donde va el texto.
+// La foto es de Carabao Villa, donde la empresa hizo la piscina y los acabados.
 export default function Hero() {
   const { t, language } = useLanguage();
   const photo = img('carabao-piscina-anochecer', language, '100vw');
   return (
-    <section className="relative flex min-h-[100svh] flex-col overflow-hidden" aria-labelledby="hero-title">
+    <section data-band className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#080808] text-[#F7F4EE]" aria-labelledby="hero-title">
       <img
         src={photo.full}
         srcSet={photo.srcSet}
@@ -19,45 +20,33 @@ export default function Hero() {
         height={photo.height}
         alt={photo.alt}
         fetchpriority="high"
-        className="absolute inset-0 h-full w-full object-cover object-[50%_70%]"
+        className="absolute inset-0 h-full w-full object-cover object-[62%_78%] md:object-[50%_72%]"
       />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[80%] bg-gradient-to-b lg:h-[62%] from-background via-background/75 to-transparent" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-black/75 via-black/35 to-transparent" />
+      {/* Velo superior (header y titular) y velo inferior (botones y pie de foto). */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[82%] bg-gradient-to-b from-black/70 via-black/40 to-transparent md:h-[62%] lg:from-black/60" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 hidden w-[58%] bg-gradient-to-r from-black/35 to-transparent lg:block" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
 
-      <div className="hero-in relative z-10 pt-[calc(80px+6vh)] lg:pt-[calc(26vh-40px)]">
-        <div className="relative">
-          <h1 id="hero-title" className="text-foreground">
-            <span className="wrap hero-top block font-display font-normal lg:pr-[calc(4rem+340px)]">
-              <span className="block max-w-[24ch]">{t('hero.top')}</span>
-            </span>
-            <span className="wrap hero-giant mt-[0.08em] block overflow-hidden pb-[0.06em] font-display font-semibold">
-              {t('hero.giant')}
-            </span>
-          </h1>
-          <div className="wrap pointer-events-none absolute inset-x-0 top-0 hidden justify-end lg:flex">
-            <p className="max-w-[300px] text-right text-[clamp(13px,0.95vw,15px)] leading-relaxed text-foreground/80">{t('hero.subtitle')}</p>
-          </div>
+      <div className="hero-in wrap relative z-10 flex flex-1 flex-col pb-6 pt-[calc(76px+5svh)] md:pb-10 md:pt-[calc(96px+8svh)] lg:pt-[calc(18svh+40px)]">
+        <p className="text-[15px] font-medium text-[#F7F4EE]/85 md:text-[17px]">{t('hero.intro')}</p>
+        <h1 id="hero-title" className="hero-title mt-4 max-w-[11ch] font-display font-semibold md:mt-5">
+          {t('hero.title')}
+        </h1>
+        <p className="mt-5 max-w-[30rem] text-[16px] leading-relaxed text-[#F7F4EE]/90 md:mt-7 md:text-[18px]">{t('hero.description')}</p>
+        <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap md:mt-10">
+          <a
+            href={waHref(t('contact.whatsappMessage'))}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[52px] items-center justify-center rounded-sm bg-[#F7F4EE] px-7 text-[15px] font-medium text-[#0B0B0B] transition-colors hover:bg-[#C8AD78]"
+          >
+            {t('hero.cta')}<NewTab />
+          </a>
+          <a href="#projects" className="inline-flex min-h-[52px] items-center justify-center rounded-sm border border-[#F7F4EE]/60 bg-black/25 px-7 text-[15px] font-medium backdrop-blur-sm transition-colors hover:border-[#F7F4EE] hover:bg-black/40">
+            {t('hero.secondary')}
+          </a>
         </div>
-        <p className="wrap mt-5 max-w-[36rem] text-[15px] leading-relaxed text-foreground/85 lg:hidden">{t('hero.subtitle')}</p>
-      </div>
-
-      <div className="relative z-10 mt-auto">
-        <div className="wrap flex flex-col gap-6 pb-8 pt-16 text-[#F7F4EE] md:flex-row md:items-end md:justify-between md:pb-10">
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={waHref(t('contact.whatsappMessage'))}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center rounded-sm bg-[#F7F4EE] px-6 text-[14px] font-medium text-[#0B0B0B] transition-colors hover:bg-[#C8AD78]"
-            >
-              {t('hero.cta')}<NewTab />
-            </a>
-            <a href="#projects" className="inline-flex min-h-[48px] items-center rounded-sm border border-[#F7F4EE]/50 px-6 text-[14px] font-medium transition-colors hover:border-[#F7F4EE]">
-              {t('hero.secondary')}
-            </a>
-          </div>
-          <p className="max-w-xs text-[13px] leading-snug text-[#F7F4EE]/80 md:text-right">{t('hero.photo')}</p>
-        </div>
+        <p className="mt-auto max-w-xs pt-10 text-[13px] leading-snug text-[#F7F4EE]/80 md:self-end md:text-right">{t('hero.photo')}</p>
       </div>
     </section>
   );

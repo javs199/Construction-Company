@@ -16,7 +16,14 @@ const translations = {
       { label: 'Pools', href: '#pool-expertise' },
       { label: 'Process', href: '#approach' },
       { label: 'Owners abroad', href: '#remote-owners' },
-      { label: 'Jason', href: '#about' },
+      { label: 'About', href: '#about' },
+      { label: 'Contact', href: '#contact' },
+    ],
+    desktopNav: [
+      { label: 'Home', href: '#top' },
+      { label: 'Services', href: '#services' },
+      { label: 'Projects', href: '#projects' },
+      { label: 'About', href: '#about' },
       { label: 'Contact', href: '#contact' },
     ],
     contact: {
@@ -26,15 +33,15 @@ const translations = {
       newTab: '(opens in a new tab)',
     },
     hero: {
-      top: 'Construction, pools and property care in',
-      giant: 'Costa Rica',
-      subtitle: 'We build, remodel, make pools and care for homes across the country, with Jason Cascante personally overseeing the work.',
-      cta: 'Talk to us on WhatsApp',
-      secondary: 'See projects',
+      intro: 'Residential construction in Costa Rica',
+      title: 'We build your vision.',
+      description: 'Construction, remodeling, pools and property maintenance, with personal oversight from start to finish.',
+      cta: 'Let’s talk about your project',
+      secondary: 'Explore projects',
       photo: 'Carabao Villa, Uvita. Our work: the pool and the finishes.',
     },
     statement: {
-      text: 'One local partner, from the first conversation to caring for the finished home. Jason Cascante personally oversees the projects the company takes on.',
+      text: 'One local team, from the first conversation to caring for the finished home. Jason Cascante personally oversees the projects the company takes on.',
       facts: [
         { value: '12 years', label: 'of Jason’s hands-on site experience' },
         { value: 'Four trades', label: 'construction, remodeling, pools and maintenance' },
@@ -43,19 +50,19 @@ const translations = {
     },
     projects: {
       title: 'Projects',
-      intro: 'Three jobs with confirmed photos. Tap one to see its photos.',
+      intro: 'Completed and ongoing work. Select a project to see its photos.',
       view: 'See photos',
       viewCount: (n) => (n === 1 ? 'See the photo' : `See ${n} photos`),
       list: {
-        carabao: { name: 'Carabao Villa', place: 'Uvita', scope: 'Pool and finishes', status: 'Completed', note: 'We built the pool and did the finishes. The house itself was already there.' },
-        dapezi: { name: 'Casa Dapezi', place: 'Manuel Antonio', scope: 'Ground-up home', status: 'In progress', note: 'A new home under construction. For now, one photo of the formwork.' },
-        lasOlas: { name: 'Las Olas', place: 'Dominicalito', scope: 'Ground-up private residence', status: 'Completed', note: 'The photo was taken during construction.' },
+        carabao: { name: 'Carabao Villa', place: 'Uvita', scope: 'Pool and finishes', status: 'Completed', note: 'Our scope: the pool and the finishes. The house was already built.' },
+        dapezi: { name: 'Casa Dapezi', place: 'Manuel Antonio', scope: 'Ground-up home', status: 'In progress', note: 'A new home under construction, currently in the structural stage.' },
+        lasOlas: { name: 'Las Olas', place: 'Dominicalito', scope: 'Ground-up private residence', status: 'Completed', note: 'A private residence built from the ground up.' },
       },
     },
     carabao: {
       title: 'Carabao Villa, Uvita',
       lead: 'Pool and finishes for an existing villa.',
-      body: 'We built the pool and did the finishes of this villa in Uvita. The house was already standing when we arrived. Drag the strip or use the arrows to walk through it.',
+      body: 'The villa was already standing when we arrived. Our work was the pool and the finishes.',
       ctaWhatsapp: 'Ask about a pool',
       ctaProjects: 'Other projects',
     },
@@ -65,6 +72,8 @@ const translations = {
       next: 'Next photos',
       open: 'Open photo',
       hint: 'Drag, swipe or use the arrow keys',
+      hintTouch: 'Swipe to see more',
+      count: (n) => (n === 1 ? '1 photo' : `${n} photos`),
     },
     lightbox: {
       label: 'Photo viewer',
@@ -79,7 +88,7 @@ const translations = {
       intro: 'Choose a service to see what it covers.',
       ask: 'Ask about this on WhatsApp',
       list: [
-        { key: 'construction', title: 'Luxury construction', lead: 'Built with purpose. Managed with care.', body: 'From initial planning through construction and final finishes, each residential project is approached individually, with clear communication throughout. Jason is personally involved in project oversight, so you deal directly with the person responsible for the work.', alt: 'Residential construction work in progress.', topic: 'building a new home' },
+        { key: 'construction', title: 'Luxury construction', lead: 'Built with purpose. Managed with care.', body: 'From initial planning through construction and final finishes, each home is approached individually, with clear communication at every stage and one team responsible for the result.', alt: 'Residential construction work in progress.', topic: 'building a new home' },
         { key: 'remodel', title: 'Remodeling and renovation', lead: 'Transform what already exists.', body: 'Renovations get the same attention as new construction. Each one starts by assessing the existing property and agreeing on the result you want, from focused improvements to larger transformations.', alt: 'Residential remodeling and renovation work.', topic: 'a remodel' },
         { key: 'pools', title: 'Custom pools and jacuzzis', lead: 'Designed for the property. Built for the experience.', body: 'Pools and jacuzzis are a core part of the company’s hands-on experience. Each one is planned as part of the property: how it meets its surroundings, how it will be used and the finish you expect.', alt: 'Custom pool work.', topic: 'a pool or jacuzzi' },
         { key: 'care', title: 'Property care and maintenance', lead: 'Care that continues beyond construction.', body: 'Ongoing care for owners who want a reliable contact when the property needs attention. Needs are assessed one by one, with no fixed package, by a team that already knows construction and renovation.', alt: 'Interior ceiling and finish details at a cared-for property.', topic: 'maintaining a property' },
@@ -109,9 +118,9 @@ const translations = {
       phases: [
         { n: '01', title: 'Initial consultation', body: 'Every project starts with a conversation about the property, your goals, priorities and the general scope.' },
         { n: '02', title: 'Site visit and preliminary estimate', body: 'We visit the property, assess existing conditions and give a preliminary estimate before the detailed proposal.' },
-        { n: '03', title: 'Formal proposal', body: 'A clear scope before the work begins, so you know what is being considered before planning.' },
+        { n: '03', title: 'Formal proposal', body: 'A clear scope, so you know exactly what the project includes before planning begins.' },
         { n: '04', title: 'Design and planning', body: 'Design, technical requirements and coordination are settled before construction starts.' },
-        { n: '05', title: 'Construction and oversight', body: 'Work begins with attention to quality and communication. Jason stays personally involved on site.' },
+        { n: '05', title: 'Construction and oversight', body: 'The work moves forward with attention to quality and clear communication at each stage.' },
         { n: '06', title: 'Delivery and follow-up', body: 'Final review and handover. If the property needs it afterwards, we stay on for care and maintenance.' },
       ],
     },
@@ -120,7 +129,7 @@ const translations = {
       body: 'Building or investing from another country takes more than good construction. It takes communication, visibility and someone you can trust on the ground. With direct oversight and clear updates, you stay informed even when you can’t be there.',
       who: ['Homeowners', 'Investors', 'Vacation rental owners', 'Developers', 'Property managers'],
       whoLabel: 'Who we work with',
-      statement: 'When construction ends, the relationship can continue through property care and maintenance.',
+      statement: 'One contact responsible for the work, whether you are in Costa Rica or not.',
       alt: 'Finished outdoor area at Carabao Villa in Uvita.',
     },
     story: {
@@ -133,7 +142,7 @@ const translations = {
       ],
     },
     builder: {
-      title: 'What needs doing?',
+      title: 'Tell us about your project.',
       lead: 'Choose the job and we’ll write the first WhatsApp message for you. You can edit it before sending.',
       jobsLabel: 'Type of job',
       jobs: [
@@ -190,7 +199,14 @@ const translations = {
       { label: 'Piscinas', href: '#pool-expertise' },
       { label: 'Proceso', href: '#approach' },
       { label: 'Propietarios en el exterior', href: '#remote-owners' },
-      { label: 'Jason', href: '#about' },
+      { label: 'Nosotros', href: '#about' },
+      { label: 'Contacto', href: '#contact' },
+    ],
+    desktopNav: [
+      { label: 'Inicio', href: '#top' },
+      { label: 'Servicios', href: '#services' },
+      { label: 'Proyectos', href: '#projects' },
+      { label: 'Nosotros', href: '#about' },
       { label: 'Contacto', href: '#contact' },
     ],
     contact: {
@@ -200,15 +216,15 @@ const translations = {
       newTab: '(se abre en una pestaña nueva)',
     },
     hero: {
-      top: 'Construcción, piscinas y cuidado de propiedades en',
-      giant: 'Costa Rica',
-      subtitle: 'Construimos, remodelamos, hacemos piscinas y cuidamos casas en todo el país, con la supervisión personal de Jason Cascante.',
-      cta: 'Hablemos por WhatsApp',
-      secondary: 'Ver proyectos',
+      intro: 'Construcción residencial en Costa Rica',
+      title: 'Construimos su visión.',
+      description: 'Construcción, remodelación, piscinas y mantenimiento de propiedades, con supervisión personalizada.',
+      cta: 'Hablemos de su proyecto',
+      secondary: 'Explorar proyectos',
       photo: 'Carabao Villa, Uvita. Nuestro trabajo: la piscina y los acabados.',
     },
     statement: {
-      text: 'Un solo socio local, desde la primera conversación hasta el cuidado de la casa terminada. Jason Cascante supervisa en persona los proyectos que toma la empresa.',
+      text: 'Un solo equipo local, desde la primera conversación hasta el cuidado de la casa terminada. Jason Cascante supervisa en persona los proyectos que toma la empresa.',
       facts: [
         { value: '12 años', label: 'de experiencia práctica de Jason en obra' },
         { value: 'Cuatro oficios', label: 'construcción, remodelación, piscinas y mantenimiento' },
@@ -217,19 +233,19 @@ const translations = {
     },
     projects: {
       title: 'Proyectos',
-      intro: 'Tres obras con fotos confirmadas. Elija una para ver sus fotos.',
+      intro: 'Obras terminadas y en curso. Elija un proyecto para ver sus fotos.',
       view: 'Ver fotos',
       viewCount: (n) => (n === 1 ? 'Ver la foto' : `Ver ${n} fotos`),
       list: {
-        carabao: { name: 'Carabao Villa', place: 'Uvita', scope: 'Piscina y acabados', status: 'Terminado', note: 'Hicimos la piscina y los acabados. La casa ya existía; no la construimos nosotros.' },
-        dapezi: { name: 'Casa Dapezi', place: 'Manuel Antonio', scope: 'Casa desde cero', status: 'En proceso', note: 'Casa nueva en construcción. Por ahora, una foto de la formaleta.' },
-        lasOlas: { name: 'Las Olas', place: 'Dominicalito', scope: 'Residencia privada desde cero', status: 'Terminada', note: 'La foto es de la etapa de obra.' },
+        carabao: { name: 'Carabao Villa', place: 'Uvita', scope: 'Piscina y acabados', status: 'Terminado', note: 'Nuestro trabajo: la piscina y los acabados. La casa ya estaba construida.' },
+        dapezi: { name: 'Casa Dapezi', place: 'Manuel Antonio', scope: 'Casa desde cero', status: 'En proceso', note: 'Casa nueva en construcción, actualmente en etapa de estructura.' },
+        lasOlas: { name: 'Las Olas', place: 'Dominicalito', scope: 'Residencia privada desde cero', status: 'Terminada', note: 'Residencia privada construida desde cero.' },
       },
     },
     carabao: {
       title: 'Carabao Villa, Uvita',
       lead: 'Piscina y acabados de una villa existente.',
-      body: 'Hicimos la piscina y los acabados de esta villa en Uvita. La casa ya estaba en pie cuando llegamos. Arrastre la tira o use las flechas para recorrerla.',
+      body: 'La villa ya estaba construida cuando llegamos. Nuestro trabajo fue la piscina y los acabados.',
       ctaWhatsapp: 'Consultar por una piscina',
       ctaProjects: 'Otros proyectos',
     },
@@ -239,6 +255,8 @@ const translations = {
       next: 'Fotos siguientes',
       open: 'Abrir foto',
       hint: 'Arrastre, deslice o use las flechas del teclado',
+      hintTouch: 'Deslice para ver más',
+      count: (n) => (n === 1 ? '1 foto' : `${n} fotos`),
     },
     lightbox: {
       label: 'Visor de fotos',
@@ -253,7 +271,7 @@ const translations = {
       intro: 'Elija un servicio para ver qué incluye.',
       ask: 'Consultar por WhatsApp',
       list: [
-        { key: 'construction', title: 'Construcción de alto nivel', lead: 'Construido con propósito. Ejecutado con cuidado.', body: 'Desde la planificación hasta la construcción y los acabados, cada proyecto residencial se aborda de forma individual y con comunicación clara. Jason participa en la supervisión, así que usted trata directamente con la persona responsable de la obra.', alt: 'Trabajo de construcción residencial en proceso.', topic: 'construir una casa nueva' },
+        { key: 'construction', title: 'Construcción de alto nivel', lead: 'Construido con propósito. Ejecutado con cuidado.', body: 'Desde la planificación hasta la construcción y los acabados, cada casa se aborda de forma individual, con comunicación clara en cada etapa y un solo equipo responsable del resultado.', alt: 'Trabajo de construcción residencial en proceso.', topic: 'construir una casa nueva' },
         { key: 'remodel', title: 'Remodelación y renovación', lead: 'Transformamos lo que ya existe.', body: 'Las remodelaciones reciben la misma atención que una obra nueva. Cada una empieza evaluando la propiedad existente y acordando el resultado que usted busca, desde mejoras puntuales hasta cambios de mayor alcance.', alt: 'Trabajo de remodelación y renovación residencial.', topic: 'una remodelación' },
         { key: 'pools', title: 'Piscinas y jacuzzis personalizados', lead: 'Diseñados para la propiedad. Construidos para disfrutarlos.', body: 'Las piscinas y los jacuzzis son parte central de la experiencia práctica de la empresa. Cada uno se piensa como parte de la propiedad: cómo se relaciona con su entorno, cómo se va a usar y el acabado que usted espera.', alt: 'Trabajo de piscina personalizada.', topic: 'una piscina o un jacuzzi' },
         { key: 'care', title: 'Cuidado y mantenimiento de propiedades', lead: 'El cuidado continúa después de la construcción.', body: 'Cuidado continuo para propietarios que buscan un contacto confiable cuando la propiedad necesita atención. Cada necesidad se evalúa por separado, sin paquetes fijos, con un equipo que ya conoce la construcción y la remodelación.', alt: 'Detalles de cielo raso y acabados en una propiedad atendida.', topic: 'el mantenimiento de una propiedad' },
@@ -283,9 +301,9 @@ const translations = {
       phases: [
         { n: '01', title: 'Consulta inicial', body: 'Todo proyecto empieza con una conversación sobre la propiedad, sus objetivos, prioridades y el alcance general.' },
         { n: '02', title: 'Visita y estimación preliminar', body: 'Visitamos la propiedad, evaluamos las condiciones existentes y damos una estimación preliminar antes de la propuesta detallada.' },
-        { n: '03', title: 'Propuesta formal', body: 'Un alcance claro antes de empezar, para que sepa qué se está considerando antes de planificar.' },
+        { n: '03', title: 'Propuesta formal', body: 'Un alcance claro, para que sepa exactamente qué incluye el proyecto antes de pasar a la planificación.' },
         { n: '04', title: 'Diseño y planificación', body: 'Se definen el diseño, los requisitos técnicos y la coordinación antes de iniciar la obra.' },
-        { n: '05', title: 'Construcción y supervisión', body: 'La obra arranca con atención a la calidad y a la comunicación. Jason sigue involucrado en persona.' },
+        { n: '05', title: 'Construcción y supervisión', body: 'La obra avanza con atención a la calidad y comunicación clara en cada etapa.' },
         { n: '06', title: 'Entrega y seguimiento', body: 'Revisión final y entrega. Si la propiedad lo necesita después, seguimos con el cuidado y el mantenimiento.' },
       ],
     },
@@ -294,7 +312,7 @@ const translations = {
       body: 'Construir o invertir desde otro país requiere más que buena construcción. Requiere comunicación, visibilidad y alguien de confianza en el sitio. Con supervisión directa y avances claros, usted se mantiene informado aunque no pueda estar presente.',
       who: ['Propietarios', 'Inversionistas', 'Alquiler vacacional', 'Desarrolladores', 'Administradores de propiedades'],
       whoLabel: 'Con quién trabajamos',
-      statement: 'Cuando termina la construcción, la relación puede seguir con el cuidado y el mantenimiento de la propiedad.',
+      statement: 'Un solo contacto responsable de la obra, esté usted en Costa Rica o no.',
       alt: 'Área exterior terminada en Carabao Villa, Uvita.',
     },
     story: {
@@ -307,7 +325,7 @@ const translations = {
       ],
     },
     builder: {
-      title: '¿Qué hay que hacer?',
+      title: 'Cuéntenos sobre su proyecto.',
       lead: 'Elija el trabajo y le escribimos el primer mensaje de WhatsApp. Puede editarlo antes de enviarlo.',
       jobsLabel: 'Tipo de trabajo',
       jobs: [

@@ -4,10 +4,12 @@ import { cn } from '@/lib/utils';
 import { waHref } from '@/lib/whatsapp';
 import { LanguageToggle, Logo, NewTab, ThemeToggle } from './Controls';
 
-// Velar: barra fija, solo marca y menú; el color cambia sobre las secciones oscuras.
+// Velar: barra fija; navegación visible en escritorio y menú a pantalla completa
+// en tablet y móvil. El color cambia sobre las secciones oscuras (data-band).
 export default function Header() {
   const { t } = useLanguage();
   const nav = t('navigation');
+  const desktopNav = t('desktopNav');
   const [open, setOpen] = useState(false);
   const [onBand, setOnBand] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -72,6 +74,15 @@ export default function Header() {
         <a href="#top" aria-label={t('accessibility.home')} className="relative z-[60] block h-10 rounded-sm md:h-12">
           <Logo onDark={dark} className="h-full" />
         </a>
+        <nav aria-label={t('accessibility.mainNav')} className="hidden lg:block">
+          <ul className="flex items-center gap-1 xl:gap-3">
+            {Array.isArray(desktopNav) && desktopNav.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} className="nav-link inline-flex min-h-[44px] items-center px-2.5 text-[14px] font-medium xl:px-3">{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div className="relative z-[60] flex items-center gap-1 sm:gap-3">
           <LanguageToggle className="hidden md:flex" />
           <ThemeToggle className="hidden sm:inline-flex" />
@@ -93,7 +104,7 @@ export default function Header() {
             aria-controls="site-menu"
             aria-label={open ? t('accessibility.closeMenu') : t('accessibility.openMenu')}
             onClick={() => setOpen((v) => !v)}
-            className="group inline-flex h-11 w-11 flex-col items-center justify-center gap-[6px] rounded-full"
+            className="group inline-flex h-11 w-11 flex-col lg:hidden items-center justify-center gap-[6px] rounded-full"
           >
             <span className={cn('block h-px bg-current transition-all duration-300', open ? 'w-6 translate-y-[3.5px] rotate-45' : 'w-7 group-hover:w-5')} />
             <span className={cn('block h-px bg-current transition-all duration-300', open ? 'w-6 -translate-y-[3.5px] -rotate-45' : 'w-7')} />

@@ -66,7 +66,7 @@ export default function Services() {
         </div>
         <div id="service-panel" role="tabpanel" aria-labelledby={`service-tab-${s.key}`} className="grid gap-8 md:grid-cols-2 lg:col-span-7 lg:gap-10">
           <div className="overflow-hidden rounded-lg bg-muted">
-            <img key={photo.src} src={photo.src} width={photo.w} height={photo.h} alt={s.alt} loading="lazy" decoding="async" className="service-photo aspect-[4/5] h-full w-full object-cover" />
+            <img key={photo.src} src={photo.src} width={photo.w} height={photo.h} alt={s.alt} loading="lazy" decoding="async" className="service-photo aspect-[4/3] h-full lg:aspect-[4/5] w-full object-cover" />
           </div>
           <div className="flex flex-col justify-end">
             <p className="font-display text-[clamp(1.5rem,2.2vw,2rem)] leading-snug">{s.lead}</p>
