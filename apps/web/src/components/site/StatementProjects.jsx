@@ -28,9 +28,9 @@ export default function StatementProjects() {
 
   return (
     <>
-      <div className="relative md:h-[200vh]" data-band>
+      <div className="relative md:h-[185vh]" data-band>
         <section id="trusted-partner" className="band overflow-hidden md:sticky md:top-0 md:h-[100svh]" aria-label={t('brand')}>
-          <div className="wrap flex h-full flex-col justify-center pb-16 pt-20 md:py-16">
+          <div className="wrap flex h-full flex-col justify-center pb-12 pt-20 md:pb-[18svh] md:pt-16">
             <p className="max-w-[1100px] font-display text-[clamp(1.6rem,3.1vw,3.1rem)] font-light leading-[1.3] tracking-[-0.015em] lg:pl-[18%]">
               {t('statement.text')}
             </p>
@@ -50,7 +50,7 @@ export default function StatementProjects() {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center overflow-hidden">
           <span className="ghost-word font-display font-semibold">Anie Construction Company&nbsp;&nbsp;Anie Construction Company</span>
         </div>
-        <div className="wrap relative flex flex-col justify-center gap-8 py-20 md:min-h-[100svh] md:py-16">
+        <div className="wrap relative flex flex-col justify-center gap-8 pb-20 pt-16 md:min-h-[100svh] md:py-16">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <h2 id="projects-title" className="font-display text-[clamp(2.2rem,4.5vw,4.25rem)] font-normal leading-none tracking-[-0.02em]">{t('projects.title')}</h2>
             <p className="band-muted max-w-sm text-[15px] leading-snug">{t('projects.intro')}</p>

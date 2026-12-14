@@ -3,7 +3,7 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import { CONTACT } from '@/config/contact';
 import { waHref } from '@/lib/whatsapp';
 import { cn } from '@/lib/utils';
-import { PUBLISHED } from '@/data/photos';
+import { PUBLISHED, asset } from '@/data/photos';
 import { LanguageToggle, Logo, NewTab, ThemeToggle } from './Controls';
 
 export function RemoteOwners() {
@@ -29,21 +29,37 @@ export function RemoteOwners() {
   );
 }
 
-// Historia de Jason con el lenguaje de la declaración de Velar. Sin retrato:
-// la única foto disponible parece generada por IA y no se usa.
+// Historia de Jason: retrato corporativo (aprobado por el cliente) y texto en dos columnas.
+// En móvil: título, retrato y texto, en ese orden.
 export function Story() {
   const { t } = useLanguage();
   const paragraphs = t('story.paragraphs');
   return (
-    <section id="about" className="band py-24 md:py-32" data-band aria-labelledby="story-title">
-      <div className="wrap">
-        <h2 id="story-title" className="font-display text-[clamp(2.6rem,7vw,7rem)] font-semibold leading-[0.95] tracking-[-0.035em]">{t('story.title')}</h2>
-        <div className="mt-12 grid gap-x-16 gap-y-6 md:mt-20 md:grid-cols-2 lg:pl-[18%]">
+    <section id="about" className="band py-20 md:py-28" data-band aria-labelledby="story-title">
+      <div className="wrap grid gap-x-10 gap-y-10 md:grid-cols-12 md:gap-y-8 lg:gap-x-16">
+        <h2 id="story-title" className="font-display text-[clamp(2.6rem,5.8vw,6rem)] font-semibold leading-[0.95] tracking-[-0.035em] md:col-span-7 md:col-start-6 md:row-start-1 md:self-end">{t('story.title')}</h2>
+        <figure className="md:col-span-5 md:col-start-1 md:row-span-2 md:row-start-1">
+          <img
+            src={asset('images/about/jason-cascante-retrato-820.webp')}
+            srcSet={`${asset('images/about/jason-cascante-retrato-560.webp')} 560w, ${asset('images/about/jason-cascante-retrato-820.webp')} 820w`}
+            sizes="(min-width: 768px) 36vw, 100vw"
+            width="820"
+            height="1025"
+            alt={t('story.photoAlt')}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[4/5] w-full max-w-[560px] rounded-[10px] object-cover object-top md:max-w-none"
+          />
+        </figure>
+        <div className="md:col-span-7 md:col-start-6 md:row-start-2">
           {Array.isArray(paragraphs) && paragraphs.map((p, i) => (
-            <p key={i} className={cn('leading-relaxed', i === 0 ? 'font-display text-[clamp(1.35rem,2vw,1.75rem)] font-light leading-snug md:col-span-2 md:max-w-3xl' : 'band-muted text-[17px]')}>{p}</p>
+            <p key={i} className={cn('leading-relaxed', i === 0 ? 'max-w-[34ch] font-display text-[clamp(1.35rem,2vw,1.75rem)] font-light leading-snug' : 'band-muted mt-5 max-w-[60ch] text-[17px]')}>{p}</p>
           ))}
+          <p className="band-border mt-10 border-t pt-5 text-[15px]">
+            <span className="text-[var(--band-accent)]">Jason Cascante</span>
+            <span className="band-muted">, {t('story.role')}</span>
+          </p>
         </div>
-        <p className="mt-12 text-[15px] lg:pl-[18%]"><span className="text-[var(--band-accent)]">Jason Cascante</span></p>
       </div>
     </section>
   );

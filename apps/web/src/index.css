@@ -210,6 +210,10 @@ body {
   .wrap { margin-inline: auto; width: 100%; max-width: 1400px; padding-inline: 1.5rem; }
   @media (min-width: 768px) { .wrap { padding-inline: 2.5rem; } }
   @media (min-width: 1024px) { .wrap { padding-inline: 4rem; } }
+  /* Pantallas grandes: el contenedor crece con moderación; los textos conservan su medida propia. */
+  @media (min-width: 1920px) { .wrap { max-width: 1680px; padding-inline: 5rem; } }
+  @media (min-width: 2560px) { .wrap { max-width: 2000px; } }
+  @media (min-width: 3200px) { .wrap { max-width: 2400px; } }
 
   /* Velar: titular del hero */
   .hero-title { font-size: clamp(2.65rem, 13.6vw, 5.5rem); line-height: 0.92; letter-spacing: -0.035em; text-wrap: balance; }

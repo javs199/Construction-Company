@@ -138,6 +138,8 @@ const translations = {
     },
     story: {
       title: 'Built from the ground up.',
+      role: `founder of ${BRAND}`,
+      photoAlt: `Portrait of Jason Cascante, founder of ${BRAND}.`,
       paragraphs: [
         'Jason Cascante began in construction where the work happens: on site, starting as a laborer and learning the trade from the ground up.',
         'Over the next 12 years he developed his expertise in remodeling, custom pools, jacuzzis, detailed finishes and residential construction.',
@@ -325,6 +327,8 @@ const translations = {
     },
     story: {
       title: 'Construido desde la base.',
+      role: `fundador de ${BRAND}`,
+      photoAlt: `Retrato de Jason Cascante, fundador de ${BRAND}.`,
       paragraphs: [
         'Jason Cascante empezó en la construcción donde ocurre el trabajo: en la obra, como peón, aprendiendo el oficio desde abajo.',
         'Durante los siguientes 12 años desarrolló su experiencia en remodelación, piscinas, jacuzzis, acabados detallados y construcción residencial.',

@@ -35,12 +35,12 @@ Source Serif 4 para titulares y DM Sans para texto, como el sitio actual. De Vel
 2. Hero de Velar: foto completa (Carabao Villa al anochecer), «Costa Rica» gigante sobre el cielo, sin preloader. Pie de foto aclara que la empresa hizo la piscina y los acabados.
 3. Declaración fija de Velar con tres datos del sitio actual (no cifras de la plantilla).
 4. Galería que se expande de Velar (proyectos) que sube sobre la declaración; en tablet y móvil, carrusel táctil con snap.
-5. Carabao Villa con el carrusel de fotos (`Carousel.jsx`): a todo el ancho, foto activa centrada y 1,10 veces más grande, bucle infinito en ambos sentidos, arrastre, deslizamiento táctil, teclado, botones, contador y barra de progreso. Las copias son solo visuales: contador, lightbox y textos alternativos usan las fotos originales. Con una sola foto se muestra fija. Es el mismo componente para cualquier galería futura.
+5. Carabao Villa con el carrusel de fotos (`Carousel.jsx`, documentado en `docs/carrusel/README.md`): a todo el ancho, foto activa centrada y 1,10 veces más grande, bucle infinito en ambos sentidos, arrastre, deslizamiento táctil, teclado, botones, contador y barra de progreso. Las copias son solo visuales: contador, lightbox y textos alternativos usan las fotos originales. Con una sola foto se muestra fija. Es el mismo componente para cualquier galería futura.
 6. Servicios: selector con pestañas y foto grande.
 7. Piscinas: el carrusel con las etapas solo cuando hay más de una foto confirmada (hoy, solo en local). En producción hay una foto, con título y texto que no prometen un proceso.
 8. Proceso: seis pasos numerados (es una secuencia real).
 9. Propietarios en el exterior.
-10. Historia de Jason en banda crema (oscura en modo oscuro), sin retrato.
+10. Historia de Jason en banda crema (oscura en modo oscuro), con su retrato corporativo: dos columnas desde tablet (retrato a la izquierda, título y texto a la derecha); en móvil, título, retrato y texto. El retrato es provisional, lo aprobó el cliente aunque fue generado con IA, y no se presenta como prueba de ninguna obra.
 11. Contacto: armador de mensajes de WhatsApp de la propuesta C.
 12. Pie.
 
@@ -51,7 +51,7 @@ Entrada única del hero (0,8 s), declaración fija con la galería deslizándose
 Radio 0.25rem en fotos, campos y botones. Botones rectos; enlaces subrayados en la sección de Custom Spaces. Sin sombras, sin degradados decorativos (solo velos sobre foto para legibilidad), sin tarjetas apiladas.
 
 ## Fotografía
-Solo fotos reales del inventario (`fotos-inventario/manifiesto.csv`). Confirmadas: Carabao Villa, Casa Dapezi (una foto), Las Olas (una foto). Las pendientes viven en `public/images/pendientes/`, solo se ven en local y se borran de la compilación (ver `vite.config.js`). Nunca renders como obra terminada ni fotos generadas por IA.
+Solo fotos reales del inventario (`fotos-inventario/manifiesto.csv`). Confirmadas: Carabao Villa, Casa Dapezi (una foto), Las Olas (una foto). Las pendientes viven en `public/images/pendientes/`, solo se ven en local y se borran de la compilación (ver `vite.config.js`). Nunca renders como obra terminada ni fotos generadas por IA como obra. Única excepción: el retrato de Jason, aprobado por el cliente solo como retrato.
 
 ## Qué evitar
 Cifras inventadas, testimonios, la estructura de landing genérica, otra paleta, el preloader de Velar, la animación de la casa recortada de Velar (no hay recorte de una obra real) y el desplazamiento automático de Custom Spaces.
