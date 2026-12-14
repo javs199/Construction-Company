@@ -22,7 +22,7 @@ logger.error = (msg, options) => {
 	loggerError(msg, options);
 }
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
 	base: process.env.VITE_BASE_PATH || '/',
 	optimizeDeps: {
 		include: allDeps,
@@ -64,8 +64,14 @@ export default defineConfig({
 			'@': path.resolve(__dirname, './src'),
 		},
 	},
+	// Paquete de prerenderizado (tools/prerender.js): todo dentro del paquete para
+	// no depender de cómo Node resuelve los módulos CommonJS de las dependencias.
+	ssr: {
+		noExternal: true,
+	},
 	build: {
-		outDir: process.env.BUILD_OUT_DIR || 'dist',
+		outDir: isSsrBuild ? '.ssr' : (process.env.BUILD_OUT_DIR || 'dist'),
+		copyPublicDir: !isSsrBuild,
 		rollupOptions: {
 			external: [
 				'@babel/parser',
@@ -78,4 +84,4 @@ export default defineConfig({
 			}
 		}
 	}
-});
+}));

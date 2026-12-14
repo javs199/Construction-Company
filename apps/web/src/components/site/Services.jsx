@@ -34,7 +34,6 @@ export default function Services() {
   };
 
   if (!s) return null;
-  const photo = PHOTO[s.key];
   return (
     <section id="services" className="bg-surface py-20 md:py-28" aria-labelledby="services-title">
       <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -50,7 +49,7 @@ export default function Services() {
                 role="tab"
                 id={`service-tab-${item.key}`}
                 aria-selected={active === i}
-                aria-controls="service-panel"
+                aria-controls={`service-panel-${item.key}`}
                 tabIndex={active === i ? 0 : -1}
                 onClick={() => setActive(i)}
                 className={cn(
@@ -64,22 +63,34 @@ export default function Services() {
             ))}
           </div>
         </div>
-        <div id="service-panel" role="tabpanel" aria-labelledby={`service-tab-${s.key}`} className="grid gap-8 md:grid-cols-2 lg:col-span-7 lg:gap-10">
-          <div className="overflow-hidden rounded-lg bg-muted">
-            <img key={photo.src} src={photo.src} width={photo.w} height={photo.h} alt={s.alt} loading="lazy" decoding="async" className="service-photo aspect-[4/3] h-full lg:aspect-[4/5] w-full object-cover" />
-          </div>
-          <div className="flex flex-col justify-end">
-            <p className="font-display text-[clamp(1.5rem,2.2vw,2rem)] leading-snug">{s.lead}</p>
-            <p className="mt-5 text-[16px] leading-relaxed text-muted-foreground">{s.body}</p>
-            <a
-              href={waHref(t('builder.message')({ topic: s.topic }))}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex min-h-[48px] w-fit items-center rounded-sm bg-primary px-6 text-[14px] font-medium text-primary-foreground transition-colors hover:bg-[var(--final-cta-button-hover-bg)] hover:text-[var(--final-cta-button-hover-text)]"
-            >
-              {t('services.ask')}<NewTab />
-            </a>
-          </div>
+        {/* Los cuatro paneles van en el HTML (rastreadores y lectura sin JavaScript);
+            con JavaScript solo se ve el activo. Sin JavaScript, una regla en
+            <noscript> los muestra todos (index.html). La clase grid solo va en el
+            activo: si no, ganaría al atributo hidden. */}
+        <div className="lg:col-span-7">
+          {list.map((item, i) => {
+            const photo = PHOTO[item.key];
+            return (
+              <div key={item.key} id={`service-panel-${item.key}`} role="tabpanel" aria-labelledby={`service-tab-${item.key}`} hidden={active !== i} data-service-panel="" className={cn(active === i && 'grid', 'h-full gap-8 md:grid-cols-2 lg:gap-10')}>
+                <h3 data-service-title="" className="sr-only">{item.title}</h3>
+                <div className="overflow-hidden rounded-lg bg-muted">
+                  <img src={photo.src} width={photo.w} height={photo.h} alt={item.alt} loading="lazy" decoding="async" className="service-photo aspect-[4/3] h-full lg:aspect-[4/5] w-full object-cover" />
+                </div>
+                <div className="flex flex-col justify-end">
+                  <p className="font-display text-[clamp(1.5rem,2.2vw,2rem)] leading-snug">{item.lead}</p>
+                  <p className="mt-5 text-[16px] leading-relaxed text-muted-foreground">{item.body}</p>
+                  <a
+                    href={waHref(t('builder.message')({ topic: item.topic }))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-8 inline-flex min-h-[48px] w-fit items-center rounded-sm bg-primary px-6 text-[14px] font-medium text-primary-foreground transition-colors hover:bg-[var(--final-cta-button-hover-bg)] hover:text-[var(--final-cta-button-hover-text)]"
+                  >
+                    {t('services.ask')}<NewTab />
+                  </a>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

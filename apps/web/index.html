@@ -3,35 +3,38 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<script>
+			// Preferencia de idioma guardada: quien eligió español y vuelve a la portada
+			// pasa a /es/. Solo actúa con una elección previa del visitante; los
+			// rastreadores no guardan preferencias y ven siempre la URL pedida.
+			(function () {
+				try {
+					var base = '%BASE_URL%';
+					if (location.pathname === base && localStorage.getItem('cc-language') === 'es') {
+						location.replace(base + 'es/' + location.search + location.hash);
+					}
+				} catch (e) {}
+			})();
+		</script>
 		<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
 		<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
 		<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<meta name="theme-color" content="#171614" />
-		<title data-react-helmet="true">Anie Construction Company | Construction, Pools & Property Care in Costa Rica</title>
-		<meta data-react-helmet="true" name="description" content="Luxury construction, remodeling, custom pools and jacuzzis, and property care and maintenance in Costa Rica." />
-		<link data-react-helmet="true" rel="canonical" href="https://constructioncompanycr.com/" />
-		<meta data-react-helmet="true" property="og:url" content="https://constructioncompanycr.com/" />
-		<meta data-react-helmet="true" property="og:type" content="website" />
-		<meta data-react-helmet="true" property="og:title" content="Anie Construction Company | Construction, Pools & Property Care in Costa Rica" />
-		<meta data-react-helmet="true" property="og:description" content="Luxury construction, remodeling, custom pools and jacuzzis, and property care and maintenance in Costa Rica." />
-		<meta data-react-helmet="true" property="og:site_name" content="Anie Construction Company" />
-		<meta data-react-helmet="true" property="og:image" content="https://constructioncompanycr.com/social/og-anie-construction-company.jpg" />
-		<meta data-react-helmet="true" property="og:image:width" content="1200" />
-		<meta data-react-helmet="true" property="og:image:height" content="630" />
-		<meta data-react-helmet="true" property="og:image:type" content="image/jpeg" />
-		<meta data-react-helmet="true" property="og:image:alt" content="Anie Construction Company project and brand identity in Costa Rica." />
-		<meta data-react-helmet="true" name="twitter:card" content="summary_large_image" />
-		<meta data-react-helmet="true" name="twitter:image" content="https://constructioncompanycr.com/social/og-anie-construction-company.jpg" />
-		<meta data-react-helmet="true" name="twitter:image:alt" content="Anie Construction Company project and brand identity in Costa Rica." />
-		<meta data-react-helmet="true" name="twitter:title" content="Anie Construction Company | Construction, Pools & Property Care in Costa Rica" />
-		<meta data-react-helmet="true" name="twitter:description" content="Luxury construction, remodeling, custom pools and jacuzzis, and property care and maintenance in Costa Rica." />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet" />
+		<link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin />
+		<!--app-head-->
+		<noscript>
+			<style>
+				/* Sin JavaScript: todo el contenido visible (sin animaciones de entrada) y los cuatro servicios uno debajo del otro. */
+				[data-reveal] { opacity: 1 !important; transform: none !important; }
+				[data-service-panel][hidden] { display: grid !important; margin-top: 3rem; }
+				[data-service-title] { position: static !important; width: auto !important; height: auto !important; margin: 0 0 -1rem !important; overflow: visible !important; clip: auto !important; white-space: normal !important; grid-column: 1 / -1; font-family: "Source Serif 4", Georgia, serif; font-size: 1.5rem; }
+			</style>
+		</noscript>
 	</head>
 	<body>
-		<div id="root"></div>
+		<div id="root"><!--app-html--></div>
 		<script type="module" src="/src/main.jsx"></script>
 	</body>
 </html>

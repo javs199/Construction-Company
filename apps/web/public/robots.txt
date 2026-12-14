@@ -1,4 +1,16 @@
+# Anie Construction Company - politica de rastreo
+#
+# Todo el sitio es publico y se puede rastrear: buscadores (Googlebot, Bingbot),
+# buscadores de asistentes de IA (OAI-SearchBot, Claude-SearchBot, PerplexityBot)
+# y agentes que visitan el sitio a pedido de una persona.
+#
+# Content Signals (https://contentsignals.org/): preferencias de uso del contenido.
+#   search=yes    indexar el sitio y mostrarlo en resultados de busqueda.
+#   ai-input=yes  usarlo para responder en tiempo real (asistentes, RAG, resumenes con enlace).
+#   ai-train      entrenamiento de modelos: sin declarar, pendiente de decision del cliente.
+
 User-agent: *
+Content-Signal: search=yes, ai-input=yes
 Allow: /
 
 Sitemap: https://constructioncompanycr.com/sitemap.xml

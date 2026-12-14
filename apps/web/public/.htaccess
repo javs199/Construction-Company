@@ -1,0 +1,33 @@
+# Anie Construction Company - cabeceras para agentes y cache (servidor de Hostinger).
+# Todo va dentro de <IfModule>: si un modulo no existe, la regla se ignora sin
+# romper el sitio. Verificar tras publicar (ver docs/seo/README.md).
+
+AddDefaultCharset utf-8
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+  AddCharset utf-8 .md .txt .xml
+</IfModule>
+
+# Negociacion de contenido: un agente que pide Accept: text/markdown en la
+# portada recibe su version Markdown (misma informacion que el HTML).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteRule ^(es/)?(index\.html)?$ $1index.md [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Portada en ingles y su version Markdown: enlace a la alternativa Markdown y a llms.txt.
+  # (es/.htaccess hace lo mismo para la version en espanol.)
+  <FilesMatch "^index\.(html|md)$">
+    Header set Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+    Header merge Vary Accept
+  </FilesMatch>
+  # Archivos de /assets con hash en el nombre: no cambian nunca.
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+</IfModule>

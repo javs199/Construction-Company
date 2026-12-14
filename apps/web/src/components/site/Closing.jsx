@@ -166,7 +166,8 @@ export function Footer() {
         </div>
       </div>
       <div className="wrap mt-14 flex flex-col gap-4 border-t pt-6 text-[13px] md:flex-row md:items-center md:justify-between" style={{ borderColor: 'var(--footer-border)', color: 'var(--footer-muted)' }}>
-        <p>© {new Date().getFullYear()} {t('brand')}</p>
+        {/* El año se calcula al compilar y otra vez en el navegador: puede diferir. */}
+        <p suppressHydrationWarning>© {new Date().getFullYear()} {t('brand')}</p>
         <div className="flex items-center gap-4" style={{ color: 'var(--footer-text)' }}>
           <LanguageToggle />
           <ThemeToggle />
