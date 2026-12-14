@@ -22,7 +22,7 @@ export function RemoteOwners() {
           <p className="mt-10 max-w-lg border-l-2 pl-5 font-display text-[clamp(1.2rem,1.7vw,1.5rem)] leading-snug" style={{ borderColor: 'var(--tp-accent)' }}>{t('remoteOwners.statement')}</p>
         </div>
         <div className="lg:col-span-6">
-          <img src={PUBLISHED.remoteOwners} width="1301" height="865" alt={t('remoteOwners.alt')} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover lg:aspect-[4/5]" />
+          <img src={PUBLISHED.remoteOwners} width="1600" height="1067" alt={t('remoteOwners.alt')} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover lg:aspect-[4/5]" />
         </div>
       </div>
     </section>
