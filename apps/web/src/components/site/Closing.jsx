@@ -125,7 +125,7 @@ export function Footer() {
   const nav = t('navigation');
   const emailHref = `mailto:${CONTACT.email}?subject=${encodeURIComponent(t('contact.emailSubject'))}`;
   return (
-    <footer data-band className="pb-8 pt-16" style={{ backgroundColor: 'var(--footer-bg)', color: 'var(--footer-text)' }}>
+    <footer data-on-dark className="pb-8 pt-16" style={{ backgroundColor: 'var(--footer-bg)', color: 'var(--footer-text)' }}>
       <div className="wrap grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <Logo onDark className="h-14" />

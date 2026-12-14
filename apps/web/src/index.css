@@ -175,18 +175,22 @@ body {
 
 /* ---------------------------------------------------------------
    Rediseño Velar + Custom Spaces. Colores: solo tokens existentes.
-   --band-* reúne los valores ya usados por el pie y el CTA oscuro.
+   --band-*: secciones de Velar que responden al tema. En claro usan
+   crema, tinta y dorado oscuro; en oscuro, las superficies oscuras.
+   El hero y el pie son oscuros en ambos temas ([data-on-dark]).
 ---------------------------------------------------------------- */
 @layer base {
   :root {
-    --band-bg: #0B0B0B;
-    --band-text: #F7F4EE;
-    --band-muted: #BEB8AC;
-    --band-border: #30302E;
-    --band-accent: #C8AD78;
+    --band-bg: #F7F4EE;
+    --band-alt-bg: #EDE6DA;
+    --band-text: #171614;
+    --band-muted: #5C5750;
+    --band-border: #D6CEC0;
+    --band-accent: #7A6230;
   }
   .dark {
     --band-bg: #141414;
+    --band-alt-bg: #141414;
     --band-text: #F3EFE7;
     --band-muted: #8E887E;
     --band-border: #30302E;
@@ -195,10 +199,12 @@ body {
   html { overflow-x: clip; }
   :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
   [data-band] :focus-visible { outline-color: var(--band-accent); }
+  [data-on-dark] :focus-visible { outline-color: #C8AD78; }
 }
 
 @layer components {
   .band { background: var(--band-bg); color: var(--band-text); }
+  .band-alt { background: var(--band-alt-bg); }
   .band-muted { color: var(--band-muted); }
   .band-border { border-color: var(--band-border); }
   .wrap { margin-inline: auto; width: 100%; max-width: 1400px; padding-inline: 1.5rem; }
@@ -236,18 +242,12 @@ body {
   /* Velar: marca de fondo detrás de la galería */
   .ghost-word { font-size: clamp(6rem, 15vw, 15rem); line-height: 1; letter-spacing: -0.04em; color: var(--band-text); opacity: 0.05; white-space: nowrap; user-select: none; }
 
-  /* Custom Spaces: tira arrastrable */
-  .strip { display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 1rem max(1.5rem, calc((100vw - 1400px) / 2 + 4rem)); cursor: grab; overscroll-behavior-x: contain; }
-  .strip::-webkit-scrollbar { display: none; }
-  .strip.is-dragging { cursor: grabbing; scroll-snap-type: none; }
-  .strip.is-dragging * { pointer-events: none; }
-  @media (min-width: 640px) { .strip { gap: 1rem; } }
-  .strip-item { flex: 0 0 auto; scroll-snap-align: center; border-radius: var(--radius); overflow: hidden; position: relative; }
-  .strip-item img { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
-  .strip-item:hover img { transform: scale(1.03); }
-  .strip-mask { position: absolute; left: 0; right: 0; height: 64px; pointer-events: none; z-index: 2; color: hsl(var(--background)); }
-  @media (min-width: 640px) { .strip-mask { height: 100px; } }
-  [data-band] .strip-mask { color: var(--band-bg); }
+  /* Carrusel centrado con foto activa ampliada (Carousel.jsx) */
+  .carousel-viewport { touch-action: pan-y; cursor: grab; }
+  .carousel-viewport.is-dragging { cursor: grabbing; }
+  .carousel-viewport.is-dragging .carousel-slide { pointer-events: none; }
+  .carousel-slide { -webkit-tap-highlight-color: transparent; }
+  .carousel-progress { background: color-mix(in srgb, currentColor 22%, transparent); }
 
   /* Lightbox */
   .lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(8 8 8 / 0.96); color: #F3EFE7; }
@@ -262,7 +262,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-in { animation: none; opacity: 1; transform: none; }
-  .expand-item, .expand-item img, .expand-meta, .strip-item img, .lightbox[open] { transition: none !important; animation: none !important; }
+  .expand-item, .expand-item img, .expand-meta, .lightbox[open] { transition: none !important; animation: none !important; }
 }
 
 [id] { scroll-margin-top: 84px; }

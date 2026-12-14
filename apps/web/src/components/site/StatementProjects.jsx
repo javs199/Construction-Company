@@ -46,7 +46,7 @@ export default function StatementProjects() {
         </section>
       </div>
 
-      <section id="projects" className="band relative z-[25] overflow-hidden md:-mt-[100vh] md:min-h-[100svh]" data-band aria-labelledby="projects-title">
+      <section id="projects" className="band band-alt relative z-[25] overflow-hidden md:-mt-[100vh] md:min-h-[100svh]" data-band aria-labelledby="projects-title">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center overflow-hidden">
           <span className="ghost-word font-display font-semibold">Anie Construction Company&nbsp;&nbsp;Anie Construction Company</span>
         </div>

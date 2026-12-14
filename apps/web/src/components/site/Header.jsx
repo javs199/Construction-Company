@@ -5,7 +5,8 @@ import { waHref } from '@/lib/whatsapp';
 import { LanguageToggle, Logo, NewTab, ThemeToggle } from './Controls';
 
 // Velar: barra fija; navegación visible en escritorio y menú a pantalla completa
-// en tablet y móvil. El color cambia sobre las secciones oscuras (data-band).
+// en tablet y móvil. Sobre el hero y el pie (siempre oscuros, [data-on-dark])
+// el texto pasa a crema; en el resto sigue el tema.
 export default function Header() {
   const { t } = useLanguage();
   const nav = t('navigation');
@@ -21,7 +22,7 @@ export default function Header() {
     const check = () => {
       frame = 0;
       const y = 36;
-      const bands = document.querySelectorAll('[data-band]');
+      const bands = document.querySelectorAll('[data-on-dark]');
       let over = false;
       bands.forEach((el) => {
         const r = el.getBoundingClientRect();
@@ -65,8 +66,8 @@ export default function Header() {
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-[background-color,color] duration-300',
-        dark ? 'text-[var(--band-text)]' : 'text-foreground',
-        scrolled && !open && (dark ? 'bg-[color-mix(in_srgb,var(--band-bg)_92%,transparent)] backdrop-blur-md' : 'bg-background/[0.92] backdrop-blur-md'),
+        dark ? 'text-[#F7F4EE]' : 'text-foreground',
+        scrolled && !open && (dark ? 'bg-[#0B0B0B]/[0.92] backdrop-blur-md' : 'bg-background/[0.92] backdrop-blur-md border-b border-border/60'),
       )}
       data-on-band={dark ? 'true' : 'false'}
     >
@@ -92,7 +93,7 @@ export default function Header() {
             rel="noopener noreferrer"
             className={cn(
               'hidden min-h-[44px] items-center rounded-sm px-5 text-[13px] font-medium transition-colors sm:inline-flex',
-              dark ? 'bg-[var(--band-accent)] text-[#080808] hover:bg-[#D7C291]' : 'bg-primary text-primary-foreground hover:bg-[var(--final-cta-button-hover-bg)] hover:text-[var(--final-cta-button-hover-text)]',
+              dark ? 'bg-[#C8AD78] text-[#080808] hover:bg-[#D7C291]' : 'bg-primary text-primary-foreground hover:bg-[var(--final-cta-button-hover-bg)] hover:text-[var(--final-cta-button-hover-text)]',
             )}
           >
             WhatsApp<NewTab />

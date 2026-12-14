@@ -7,7 +7,7 @@ export default function Process() {
   const { t } = useLanguage();
   const phases = t('approach.phases');
   return (
-    <section id="approach" className="bg-background py-20 md:py-28" aria-labelledby="approach-title">
+    <section id="approach" className="border-t border-border bg-background py-20 md:py-28 dark:border-transparent" aria-labelledby="approach-title">
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">

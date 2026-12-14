@@ -54,15 +54,15 @@ const translations = {
       view: 'See photos',
       viewCount: (n) => (n === 1 ? 'See the photo' : `See ${n} photos`),
       list: {
-        carabao: { name: 'Carabao Villa', place: 'Uvita', scope: 'Pool and finishes', status: 'Completed', note: 'Our scope: the pool and the finishes. The house was already built.' },
+        carabao: { name: 'Carabao Villa', place: 'Uvita', scope: 'Pool and finishes', status: 'Completed', note: 'Pool construction and finishing work on an existing villa.' },
         dapezi: { name: 'Casa Dapezi', place: 'Manuel Antonio', scope: 'Ground-up home', status: 'In progress', note: 'A new home under construction, currently in the structural stage.' },
         lasOlas: { name: 'Las Olas', place: 'Dominicalito', scope: 'Ground-up private residence', status: 'Completed', note: 'A private residence built from the ground up.' },
       },
     },
     carabao: {
       title: 'Carabao Villa, Uvita',
-      lead: 'Pool and finishes for an existing villa.',
-      body: 'The villa was already standing when we arrived. Our work was the pool and the finishes.',
+      lead: 'Pool construction and finishing work for a villa in Uvita.',
+      body: 'We built the pool and carried out the finishing work, integrating both with the existing architecture and the views of the property.',
       ctaWhatsapp: 'Ask about a pool',
       ctaProjects: 'Other projects',
     },
@@ -73,6 +73,7 @@ const translations = {
       open: 'Open photo',
       hint: 'Drag, swipe or use the arrow keys',
       hintTouch: 'Swipe to see more',
+      role: 'carousel',
       count: (n) => (n === 1 ? '1 photo' : `${n} photos`),
     },
     lightbox: {
@@ -96,6 +97,9 @@ const translations = {
     },
     pools: {
       title: 'How a pool gets built',
+      titleSingle: 'Custom pools and jacuzzis',
+      leadSingle: 'Pools and jacuzzis built as part of the property, not added on afterwards.',
+      photoAlt: 'Jacuzzi with an open view of the valley and the coast.',
       lead: 'Photos from different jobs, in the order a pool is built.',
       body: 'Each pool is planned with the property: how it meets the terrace, how it will be used and the level of finish expected.',
       stages: {
@@ -237,15 +241,15 @@ const translations = {
       view: 'Ver fotos',
       viewCount: (n) => (n === 1 ? 'Ver la foto' : `Ver ${n} fotos`),
       list: {
-        carabao: { name: 'Carabao Villa', place: 'Uvita', scope: 'Piscina y acabados', status: 'Terminado', note: 'Nuestro trabajo: la piscina y los acabados. La casa ya estaba construida.' },
+        carabao: { name: 'Carabao Villa', place: 'Uvita', scope: 'Piscina y acabados', status: 'Terminado', note: 'Construcción de la piscina y acabados en una villa existente.' },
         dapezi: { name: 'Casa Dapezi', place: 'Manuel Antonio', scope: 'Casa desde cero', status: 'En proceso', note: 'Casa nueva en construcción, actualmente en etapa de estructura.' },
         lasOlas: { name: 'Las Olas', place: 'Dominicalito', scope: 'Residencia privada desde cero', status: 'Terminada', note: 'Residencia privada construida desde cero.' },
       },
     },
     carabao: {
       title: 'Carabao Villa, Uvita',
-      lead: 'Piscina y acabados de una villa existente.',
-      body: 'La villa ya estaba construida cuando llegamos. Nuestro trabajo fue la piscina y los acabados.',
+      lead: 'Construcción de la piscina y acabados para una villa en Uvita.',
+      body: 'Construimos la piscina y realizamos los acabados, integrándolos con la arquitectura existente y las vistas de la propiedad.',
       ctaWhatsapp: 'Consultar por una piscina',
       ctaProjects: 'Otros proyectos',
     },
@@ -256,6 +260,7 @@ const translations = {
       open: 'Abrir foto',
       hint: 'Arrastre, deslice o use las flechas del teclado',
       hintTouch: 'Deslice para ver más',
+      role: 'carrusel',
       count: (n) => (n === 1 ? '1 foto' : `${n} fotos`),
     },
     lightbox: {
@@ -279,6 +284,9 @@ const translations = {
     },
     pools: {
       title: 'Así se hace una piscina',
+      titleSingle: 'Piscinas y jacuzzis a medida',
+      leadSingle: 'Piscinas y jacuzzis construidos como parte de la propiedad, no como un añadido.',
+      photoAlt: 'Jacuzzi con vista abierta al valle y a la costa.',
       lead: 'Fotos de distintas obras, en el orden en que se construye una piscina.',
       body: 'Cada piscina se planea con la propiedad: cómo se une a la terraza, cómo se va a usar y el nivel de acabado esperado.',
       stages: {

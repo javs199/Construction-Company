@@ -3,10 +3,10 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import { waHref } from '@/lib/whatsapp';
 import { GALLERIES, visible } from '@/data/photos';
 import Reveal from '@/components/Reveal';
-import PhotoStrip from './PhotoStrip';
+import Carousel from './Carousel';
 import { NewTab } from './Controls';
 
-// Custom Spaces: titular centrado, tira arrastrable con curvas y dos enlaces subrayados.
+// Titular centrado, carrusel a todo el ancho y dos enlaces subrayados.
 export default function Carabao() {
   const { t } = useLanguage();
   const keys = visible(GALLERIES.carabao);
@@ -19,7 +19,7 @@ export default function Carabao() {
         <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed md:text-xl">{t('carabao.lead')}</p>
       </Reveal>
       <div className="mt-8 md:mt-10">
-        <PhotoStrip keys={keys} ariaLabel={`${t('carousel.label')}: Carabao Villa`} />
+        <Carousel keys={keys} ariaLabel={`${t('carousel.label')}: Carabao Villa`} />
       </div>
       <div className="wrap mt-10 text-center">
         <p className="mx-auto max-w-2xl text-[17px] leading-relaxed text-muted-foreground md:text-lg">{t('carabao.body')}</p>

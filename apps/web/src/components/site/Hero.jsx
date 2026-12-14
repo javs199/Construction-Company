@@ -5,13 +5,13 @@ import { img } from '@/data/photos';
 import { NewTab } from './Controls';
 
 // Velar: titular de gran formato sobre la foto, sin preloader. El hero es siempre
-// oscuro (data-band), en tema claro u oscuro: velos solo donde va el texto.
+// oscuro ([data-on-dark]) en tema claro u oscuro: velos solo donde va el texto.
 // La foto es de Carabao Villa, donde la empresa hizo la piscina y los acabados.
 export default function Hero() {
   const { t, language } = useLanguage();
   const photo = img('carabao-piscina-anochecer', language, '100vw');
   return (
-    <section data-band className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#080808] text-[#F7F4EE]" aria-labelledby="hero-title">
+    <section data-on-dark className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#080808] text-[#F7F4EE]" aria-labelledby="hero-title">
       <img
         src={photo.full}
         srcSet={photo.srcSet}
