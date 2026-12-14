@@ -2,7 +2,7 @@ import path from 'node:path';
 import react from '@vitejs/plugin-react';
 import { createLogger, defineConfig } from 'vite';
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, rmSync } from 'node:fs';
 
 const pkg = JSON.parse(readFileSync('./package.json', 'utf-8'));
 const allDeps = Object.keys(pkg.dependencies || {});
@@ -29,7 +29,17 @@ export default defineConfig({
 	},
 	customLogger: logger,
 	plugins: [
-		react()
+		react(),
+		// Las fotos sin proyecto o permiso confirmado solo se ven en local:
+		// se quitan de la compilación salvo con VITE_SHOW_PENDING=1.
+		{
+			name: 'omit-pending-photos',
+			apply: 'build',
+			writeBundle(options) {
+				if (process.env.VITE_SHOW_PENDING === '1') return;
+				rmSync(path.join(options.dir, 'images', 'pendientes'), { recursive: true, force: true });
+			},
+		},
 	],
 	server: {
 		port: 3000,
