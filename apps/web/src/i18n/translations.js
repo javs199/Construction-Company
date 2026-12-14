@@ -7,7 +7,7 @@ const translations = {
     brand: BRAND,
     seo: {
       title: `${BRAND} | Construction, Pools & Property Care in Costa Rica`,
-      description: 'Luxury construction, remodeling, custom pools and jacuzzis, and property care and maintenance throughout Costa Rica.',
+      description: 'Luxury construction, remodeling, custom pools and jacuzzis, and property care and maintenance in Costa Rica.',
       imageAlt: `${BRAND} project and brand identity in Costa Rica.`,
     },
     navigation: [
@@ -41,11 +41,9 @@ const translations = {
       photo: 'Carabao Villa, Uvita. Our work: the pool and the finishes.',
     },
     statement: {
-      text: 'One local team, from the first conversation to caring for the finished home. Jason Cascante personally oversees the projects the company takes on.',
+      text: 'One local team, from the first conversation to caring for the finished home.',
       facts: [
-        { value: '12 years', label: 'of Jason’s hands-on site experience' },
         { value: 'Four trades', label: 'construction, remodeling, pools and maintenance' },
-        { value: 'Nationwide', label: 'projects anywhere in Costa Rica' },
       ],
     },
     projects: {
@@ -142,9 +140,8 @@ const translations = {
       photoAlt: `Portrait of Jason Cascante, founder of ${BRAND}.`,
       paragraphs: [
         'Jason Cascante began in construction where the work happens: on site, starting as a laborer and learning the trade from the ground up.',
-        'Over the next 12 years he developed his expertise in remodeling, custom pools, jacuzzis, detailed finishes and residential construction.',
+        'Over the years he developed his expertise in remodeling, custom pools, jacuzzis, detailed finishes and residential construction.',
         'That experience led him to found the company with a straightforward idea: earn trust through quality work, clear communication, creative solutions and personal responsibility.',
-        'Today he remains directly involved in the projects the company takes on. For clients, that means working with someone who knows construction from years of doing the work itself.',
       ],
     },
     builder: {
@@ -172,7 +169,7 @@ const translations = {
     },
     footer: {
       desc: 'Construction, remodeling, pools and property care in Costa Rica.',
-      location: 'Costa Rica, nationwide service',
+      location: 'Costa Rica',
       explore: 'Explore',
       contact: 'Contact',
       provisional: 'Provisional logo: the final vector version is pending.',
@@ -196,7 +193,7 @@ const translations = {
     brand: BRAND,
     seo: {
       title: `${BRAND} | Construcción, piscinas y cuidado de propiedades en Costa Rica`,
-      description: 'Construcción de alto nivel, remodelación, piscinas y jacuzzis personalizados, y cuidado y mantenimiento de propiedades en todo Costa Rica.',
+      description: 'Construcción de alto nivel, remodelación, piscinas y jacuzzis personalizados, y cuidado y mantenimiento de propiedades en Costa Rica.',
       imageAlt: `Proyecto e identidad de marca de ${BRAND} en Costa Rica.`,
     },
     navigation: [
@@ -230,11 +227,9 @@ const translations = {
       photo: 'Carabao Villa, Uvita. Nuestro trabajo: la piscina y los acabados.',
     },
     statement: {
-      text: 'Un solo equipo local, desde la primera conversación hasta el cuidado de la casa terminada. Jason Cascante supervisa en persona los proyectos que toma la empresa.',
+      text: 'Un solo equipo local, desde la primera conversación hasta el cuidado de la casa terminada.',
       facts: [
-        { value: '12 años', label: 'de experiencia práctica de Jason en obra' },
         { value: 'Cuatro oficios', label: 'construcción, remodelación, piscinas y mantenimiento' },
-        { value: 'Todo el país', label: 'proyectos en cualquier parte de Costa Rica' },
       ],
     },
     projects: {
@@ -331,9 +326,8 @@ const translations = {
       photoAlt: `Retrato de Jason Cascante, fundador de ${BRAND}.`,
       paragraphs: [
         'Jason Cascante empezó en la construcción donde ocurre el trabajo: en la obra, como peón, aprendiendo el oficio desde abajo.',
-        'Durante los siguientes 12 años desarrolló su experiencia en remodelación, piscinas, jacuzzis, acabados detallados y construcción residencial.',
+        'Con los años desarrolló su experiencia en remodelación, piscinas, jacuzzis, acabados detallados y construcción residencial.',
         'Esa experiencia lo llevó a fundar la empresa con una idea sencilla: ganarse la confianza con trabajo de calidad, comunicación clara, soluciones creativas y responsabilidad personal.',
-        'Hoy sigue directamente involucrado en los proyectos que toma la empresa. Para el cliente, eso significa trabajar con alguien que conoce la construcción por haberla hecho durante años.',
       ],
     },
     builder: {
@@ -361,7 +355,7 @@ const translations = {
     },
     footer: {
       desc: 'Construcción, remodelación, piscinas y cuidado de propiedades en Costa Rica.',
-      location: 'Costa Rica, servicio en todo el país',
+      location: 'Costa Rica',
       explore: 'Explorar',
       contact: 'Contacto',
       provisional: 'Logo provisional: falta la versión vectorial definitiva.',
