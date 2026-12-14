@@ -158,6 +158,16 @@ curl -sI https://constructioncompanycr.com/index.md | grep -i content-type
 ```
 Después: inspección de URL en Google Search Console para `/` y `/es/`, enviar el sitemap, y pasar la Prueba de resultados enriquecidos.
 
+### Resultado en producción (14-12-2026)
+
+- Publicado: merge 83642d69 en main (la versión anterior era ce6db3c5; restaurarla es revertir los merges c2092763, 7c7a5d3a y 83642d69). Hostinger compiló y publicó en unos 49 s, sin errores.
+- HTTP: las siete URLs (/, /es/, /index.md, /es/index.md, /llms.txt, /robots.txt, /sitemap.xml) responden 200 con el Content-Type correcto. /es redirige con 301 a /es/.
+- Negociación: `Accept: text/markdown` devuelve Markdown. `text/html`, `*/*` y la cabecera de un navegador real devuelven HTML. Probado tres veces por URL: el CDN marca el HTML como DYNAMIC (no lo guarda en caché) y envía `Vary: Accept`, así que no hay riesgo de servir Markdown a un navegador.
+- Corregido tras publicar: LiteSpeed enviaba literalmente las comillas escapadas de la cabecera Link. Ahora el valor va entre comillas simples.
+- Corregido tras publicar: `inLanguage` no es una propiedad de Service. Validador de Schema.org: 0 errores y 0 avisos en / y /es/. Prueba de resultados enriquecidos de Google: 2 elementos válidos (Empresas locales y Organización), con dos avisos opcionales, address y priceRange, que se dejan sin rellenar a propósito.
+- Lighthouse en el dominio público (mediana de 3): móvil 84 → 99 (LCP 3,9 s → 2,1 s); escritorio 93 → 100. Accesibilidad, buenas prácticas y SEO siguen en 100.
+- Playwright en producción: todas las interacciones pasan en 1440 y 390 px. Comparación píxel a píxel con el build local: 11 de 12 combinaciones idénticas; en la restante solo cambia el momento de carga de dos imágenes.
+
 ## Archivos principales
 
 - `apps/web/src/entry-server.jsx` y `apps/web/tools/prerender.js`: prerenderizado.
