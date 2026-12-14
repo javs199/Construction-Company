@@ -67,7 +67,6 @@ export default function StatementProjects() {
                     onClick={() => openProject(p)}
                     onFocus={() => setActive(i)}
                     className="group absolute inset-0 block h-full w-full text-left"
-                    aria-label={`${info.name}, ${info.place}. ${info.scope}. ${info.status}. ${t('projects.viewCount')(count)}`}
                   >
                     <img
                       src={cover.src}

@@ -182,7 +182,8 @@
 				"src/pages/ProductDetailPage.jsx",
 				"src/pages/SubscriptionsPage.jsx",
 				"tailwind.config.js",
-				"tools/generate-llms.js",
+				"tools/prerender.js",
+				"src/entry-server.jsx",
 				"vite.config.js"
 			],
 			"project": [

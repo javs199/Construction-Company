@@ -1,0 +1,7 @@
+# Version en espanol: enlace a su Markdown y a llms.txt (ver ../.htaccess).
+<IfModule mod_headers.c>
+  <FilesMatch "^index\.(html|md)$">
+    Header set Link "</es/index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+    Header merge Vary Accept
+  </FilesMatch>
+</IfModule>

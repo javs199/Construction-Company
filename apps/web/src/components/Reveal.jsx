@@ -12,6 +12,7 @@ const Reveal = ({ children, delay = 0, y = 24, className = '', as = 'div', once 
     return (
         <MotionTag
             className={className}
+            data-reveal=""
             initial={{ opacity: 0, y: reduceMotion ? 0 : y }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once, margin: '-60px' }}

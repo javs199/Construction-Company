@@ -12,7 +12,9 @@ export default function Header() {
   const nav = t('navigation');
   const desktopNav = t('desktopNav');
   const [open, setOpen] = useState(false);
-  const [onBand, setOnBand] = useState(false);
+  // Al cargar, el header está sobre el hero (siempre oscuro): así el HTML
+  // prerenderizado ya muestra el logo crema antes de que cargue JavaScript.
+  const [onBand, setOnBand] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const buttonRef = useRef(null);
   const panelRef = useRef(null);
@@ -73,7 +75,7 @@ export default function Header() {
     >
       <div className="wrap flex items-center justify-between gap-4 py-3 md:py-4">
         <a href="#top" aria-label={t('accessibility.home')} className="relative z-[60] block h-10 rounded-sm md:h-12">
-          <Logo onDark={dark} className="h-full" />
+          <Logo onDark={dark} priority className="h-full" />
         </a>
         <nav aria-label={t('accessibility.mainNav')} className="hidden lg:block">
           <ul className="flex items-center gap-1 xl:gap-3">

@@ -227,9 +227,18 @@ export default function Carousel({ keys, labels = {}, captions = {}, ariaLabel, 
         onWheel={onWheel}
         onKeyDown={onKeyDown}
         className="carousel-viewport relative w-full select-none overflow-hidden"
-        style={{ height }}
+        style={width > 0 ? { height } : undefined}
+        data-static={width > 0 ? undefined : ''}
       >
         <ul className="m-0 list-none p-0">
+          {/* Antes de medir el ancho (HTML prerenderizado, sin JavaScript) se
+              dibuja una fila simple con todas las fotos y su texto alternativo;
+              al hidratar se reemplaza por el carrusel antes de pintar. */}
+          {width === 0 && items.map((item) => (
+            <li key={item.key} className="carousel-static-item">
+              <img src={item.src} srcSet={item.srcSet} sizes="460px" width={item.width} height={item.height} alt={item.alt} loading="lazy" decoding="async" className="h-full w-full rounded-[10px] object-cover" />
+            </li>
+          ))}
           {width > 0 && virtual.map((v) => (
             <Slide
               key={v}
