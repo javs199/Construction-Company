@@ -34,7 +34,6 @@ export function structuredData(lang) {
     serviceType: s.title,
     provider: { '@id': IDS.organization },
     areaServed: COSTA_RICA,
-    inLanguage,
   }));
 
   return {
