@@ -17,10 +17,11 @@ AddDefaultCharset utf-8
 </IfModule>
 
 <IfModule mod_headers.c>
+  # Comillas simples por fuera: LiteSpeed no interpreta \" y lo enviaba literal.
   # Portada en ingles y su version Markdown: enlace a la alternativa Markdown y a llms.txt.
   # (es/.htaccess hace lo mismo para la version en espanol.)
   <FilesMatch "^index\.(html|md)$">
-    Header set Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+    Header set Link '</index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/markdown", </sitemap.xml>; rel="sitemap"; type="application/xml"'
     Header merge Vary Accept
   </FilesMatch>
   # Archivos de /assets con hash en el nombre: no cambian nunca.
