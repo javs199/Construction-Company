@@ -291,4 +291,12 @@ body {
 @media (min-width: 1024px) { .carousel-viewport[data-static] { --cs-w: clamp(300px, 19vw, 460px); } }
 .carousel-viewport[data-static] > ul { display: flex; align-items: center; gap: 20px; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: calc(50% - var(--cs-w) / 2); }
 .carousel-static-item { flex: 0 0 var(--cs-w); height: calc(var(--cs-w) * 4 / 3); scroll-snap-align: center; }
+/* Galerías por proyecto: reserva el alto del carrusel (fotos + controles)
+   hasta que se monta cerca de la pantalla. Sin JavaScript, fila desplazable. */
+.carousel-placeholder { --cs-w: min(64vw, 300px); min-height: calc(var(--cs-w) * 1.4667 + 32px + 60px); }
+@media (min-width: 640px) { .carousel-placeholder { --cs-w: clamp(260px, 34vw, 320px); } }
+@media (min-width: 1024px) { .carousel-placeholder { --cs-w: clamp(300px, 19vw, 460px); } }
+.carousel-noscript { display: flex; align-items: center; gap: 20px; margin: 0; padding: 16px calc(50% - var(--cs-w) / 2); list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; }
+.carousel-noscript > li { flex: 0 0 var(--cs-w); height: calc(var(--cs-w) * 4 / 3); scroll-snap-align: center; }
+.carousel-noscript img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
 

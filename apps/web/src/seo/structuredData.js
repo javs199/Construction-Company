@@ -2,6 +2,7 @@ import translations from '@/i18n/translations';
 import { CONTACT } from '@/config/contact';
 import { LANGUAGES, SITE_URL, SOCIAL_IMAGE_URL, absoluteUrl } from '@/config/site';
 import { PHOTOS } from '@/data/photos';
+import { portfolio } from '@/seo/portfolio';
 
 // Grafo Schema.org de cada versión lingüística. Solo datos publicados en el
 // sitio o confirmados por el cliente: sin dirección, horarios, reseñas,
@@ -35,6 +36,23 @@ export function structuredData(lang) {
     provider: { '@id': IDS.organization },
     areaServed: COSTA_RICA,
   }));
+
+  // Una ImageGallery por carrusel del portafolio. Los renders se describen como
+  // diseño previsto; no se atribuye autoría de las fotos (no está confirmada).
+  const renderNote = translations[lang].galleries.renderNote;
+  const galleries = portfolio(lang).flatMap((pr) => pr.galleries.map((g) => ({
+    '@type': 'ImageGallery',
+    '@id': `${pageUrl}#gallery-${g.key}`,
+    name: `${pr.name}: ${g.title}`,
+    description: g.renders ? renderNote : [pr.facts.join('. '), pr.note].filter(Boolean).join('. '),
+    inLanguage,
+    isPartOf: { '@id': `${pageUrl}#webpage` },
+    image: g.photos.map((ph) => ({
+      '@type': 'ImageObject',
+      contentUrl: ph.url,
+      caption: ph.alt,
+    })),
+  })));
 
   return {
     '@context': 'https://schema.org',
@@ -97,6 +115,7 @@ export function structuredData(lang) {
         isPartOf: { '@id': IDS.website },
         about: { '@id': IDS.organization },
         primaryImageOfPage: { '@id': `${pageUrl}#primary-image` },
+        hasPart: galleries.map((g) => ({ '@id': g['@id'] })),
       },
       {
         '@type': 'ImageObject',
@@ -109,6 +128,7 @@ export function structuredData(lang) {
         inLanguage,
       },
       ...services,
+      ...galleries,
     ],
   };
 }

@@ -53,9 +53,23 @@ const translations = {
       viewCount: (n) => (n === 1 ? 'See the photo' : `See ${n} photos`),
       list: {
         carabao: { name: 'Carabao Villa', place: 'Uvita', scope: 'Pool and finishes', status: 'Completed', note: 'Pool construction and finishing work on an existing villa.' },
-        dapezi: { name: 'Casa Dapezi', place: 'Manuel Antonio', scope: 'Ground-up home', status: 'In progress', note: 'A new home under construction, currently in the structural stage.' },
-        lasOlas: { name: 'Las Olas', place: 'Dominicalito', scope: 'Ground-up private residence', status: 'Completed', note: 'A private residence built from the ground up.' },
+        dapezi: { name: 'Casa Dapezi', place: 'Manuel Antonio', scope: 'Ground-up home', status: 'In progress', note: 'A new home under construction. Site photos and renders of the planned design are shown separately.' },
+        // Lugar, alcance y estado sin confirmar: se dejan vacíos y no se muestran.
+        portalon: { name: 'Casa Portalón', place: '', scope: '', status: '', note: 'Construction progress in photos: ceilings, flooring, cladding, paving and the pool.' },
+        lasOlas: { name: 'Las Olas', place: 'Dominicalito', scope: 'Ground-up private residence', status: 'Completed', note: 'Photos of the pool, kitchen, living room, bathrooms, stone finishes, eaves and deck.' },
       },
+    },
+    galleries: {
+      title: 'Project galleries',
+      intro: 'Photos from each site. Choose a project to see its gallery.',
+      tabsLabel: 'Choose a project',
+      progress: 'Construction progress',
+      visualization: 'Architectural visualization',
+      renderNote: 'Renders of the planned design. They are not photographs of the finished house.',
+      renderLabel: 'Render · planned design',
+      renderCaption: 'Architectural visualization',
+      photos: (n) => (n === 1 ? '1 photo' : `${n} photos`),
+      renders: (n) => (n === 1 ? '1 render' : `${n} renders`),
     },
     carabao: {
       title: 'Carabao Villa, Uvita',
@@ -239,9 +253,23 @@ const translations = {
       viewCount: (n) => (n === 1 ? 'Ver la foto' : `Ver ${n} fotos`),
       list: {
         carabao: { name: 'Carabao Villa', place: 'Uvita', scope: 'Piscina y acabados', status: 'Terminado', note: 'Construcción de la piscina y acabados en una villa existente.' },
-        dapezi: { name: 'Casa Dapezi', place: 'Manuel Antonio', scope: 'Casa desde cero', status: 'En proceso', note: 'Casa nueva en construcción, actualmente en etapa de estructura.' },
-        lasOlas: { name: 'Las Olas', place: 'Dominicalito', scope: 'Residencia privada desde cero', status: 'Terminada', note: 'Residencia privada construida desde cero.' },
+        dapezi: { name: 'Casa Dapezi', place: 'Manuel Antonio', scope: 'Casa desde cero', status: 'En proceso', note: 'Casa nueva en construcción. Las fotos de la obra y los renders del diseño previsto se muestran por separado.' },
+        // Lugar, alcance y estado sin confirmar: se dejan vacíos y no se muestran.
+        portalon: { name: 'Casa Portalón', place: '', scope: '', status: '', note: 'Avance de obra en fotos: cielos, pisos, enchapes, adoquín y piscina.' },
+        lasOlas: { name: 'Las Olas', place: 'Dominicalito', scope: 'Residencia privada desde cero', status: 'Terminada', note: 'Fotos de la piscina, la cocina, la sala, los baños, los acabados en piedra, el alero y el deck.' },
       },
+    },
+    galleries: {
+      title: 'Galerías de proyectos',
+      intro: 'Fotografías de cada obra. Elija un proyecto para ver su galería.',
+      tabsLabel: 'Elegir proyecto',
+      progress: 'Avances de construcción',
+      visualization: 'Visualización arquitectónica',
+      renderNote: 'Renders del diseño previsto. No son fotografías de la casa terminada.',
+      renderLabel: 'Render · diseño previsto',
+      renderCaption: 'Visualización arquitectónica',
+      photos: (n) => (n === 1 ? '1 foto' : `${n} fotos`),
+      renders: (n) => (n === 1 ? '1 render' : `${n} renders`),
     },
     carabao: {
       title: 'Carabao Villa, Uvita',

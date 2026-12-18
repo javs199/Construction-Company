@@ -20,4 +20,5 @@ export const absoluteUrl = (path = '') => new URL(path.replace(/^\//, ''), SITE_
 // Fecha real del último cambio significativo de contenido de cada página.
 // Se actualiza a mano cuando cambia el contenido (no en cada compilación).
 // 2026-12-13: publicación del rediseño con los textos actuales.
-export const CONTENT_UPDATED = '2026-12-13';
+// 2026-12-18: ampliación del portafolio (Casa Portalón y galerías por proyecto).
+export const CONTENT_UPDATED = '2026-12-18';

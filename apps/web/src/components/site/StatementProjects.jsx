@@ -1,13 +1,7 @@
 import React, { useState } from 'react';
 import { useLanguage } from '@/i18n/LanguageContext';
-import { GALLERIES, img, visible } from '@/data/photos';
+import { GALLERIES, PROJECTS, img, projectFacts, visible } from '@/data/photos';
 import { useLightbox } from './Lightbox';
-
-const PROJECTS = [
-  { key: 'carabao', cover: 'carabao-piscina-atardecer' },
-  { key: 'dapezi', cover: 'casa-dapezi-formaleta' },
-  { key: 'lasOlas', cover: 'las-olas-corredor' },
-];
 
 // Velar, secciones 5 y 6: declaración oscura fija y, encima, la galería que se expande.
 // En pantallas pequeñas la declaración deja de ser fija para no cortar el texto.
@@ -19,9 +13,11 @@ export default function StatementProjects() {
 
   const openProject = (p) => {
     const info = t(`projects.list.${p.key}`);
+    // Solo fotografías reales: los renders de Casa Dapezi tienen su propia galería.
+    const where = [info.name, info.place].filter(Boolean).join(', ');
     const list = visible(GALLERIES[p.key]).map((k) => {
       const ph = img(k, language);
-      return { ...ph, caption: `${info.name}, ${info.place}. ${ph.alt}` };
+      return { ...ph, caption: `${where}. ${ph.alt}` };
     });
     open(list, 0);
   };
@@ -85,7 +81,7 @@ export default function StatementProjects() {
                     </span>
                     <span className="expand-meta absolute inset-x-0 bottom-0 block p-5 text-[#F7F4EE] md:p-7">
                       <span className="block font-display text-[clamp(1.6rem,2.4vw,2.4rem)] leading-tight">{info.name}</span>
-                      <span className="mt-1 block text-[14px] text-[#E8DECA]">{info.place}. {info.scope}. {info.status}.</span>
+                      {projectFacts(info).length > 0 && <span className="mt-1 block text-[14px] text-[#E8DECA]">{projectFacts(info).join('. ')}.</span>}
                       <span className="mt-3 block max-w-md text-[14px] leading-snug text-[#F7F4EE]/85">{info.note}</span>
                       <span className="mt-4 inline-block border-b border-[#C8AD78] pb-0.5 text-[14px] font-medium text-[#C8AD78]">{t('projects.viewCount')(count)}</span>
                     </span>
