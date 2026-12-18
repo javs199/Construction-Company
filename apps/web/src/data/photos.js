@@ -14,9 +14,10 @@ export const PHOTOS = {
   'carabao-bano-tina': { id: 155, w: 2160, h: 1440, sizes: [640, 1024, 1600, 2160], folder: 'obra', pending: false, alt: { es: "Baño de Carabao Villa con tina de piedra", en: "Carabao Villa bathroom with a stone bathtub" } },
   'carabao-dormitorio-vista': { id: 154, w: 2160, h: 1440, sizes: [640, 1024, 1600, 2160], folder: 'obra', pending: false, alt: { es: "Dormitorio de Carabao Villa con vista al mar", en: "Carabao Villa bedroom with an ocean view" } },
   'carabao-comedor-exterior': { id: 153, w: 2160, h: 1440, sizes: [640, 1024, 1600, 2160], folder: 'obra', pending: false, alt: { es: "Mesa de Carabao Villa junto a la piscina", en: "Carabao Villa table beside the pool" } },
-  'casa-dapezi-formaleta': { id: 127, w: 1200, h: 1600, sizes: [640, 1024, 1200], folder: 'obra', pending: false, alt: { es: "Formaleta de Casa Dapezi entre los árboles, en Manuel Antonio", en: "Casa Dapezi formwork among the trees in Manuel Antonio" } },
+  // Retirada 2026-12-18: no está en la carpeta Casa Dapezi del cliente (pendiente de confirmar).
+  'casa-dapezi-formaleta': { id: 127, w: 1200, h: 1600, sizes: [640, 1024, 1200], folder: 'pendientes', pending: true, alt: { es: "Formaleta de Casa Dapezi entre los árboles, en Manuel Antonio", en: "Casa Dapezi formwork among the trees in Manuel Antonio" } },
   // Ya no se muestra: no está en la carpeta Las Olas Dominicalito del cliente (pendiente de confirmar a qué obra pertenece).
-  'las-olas-corredor': { id: 97, w: 960, h: 1280, sizes: [640, 960], folder: 'obra', pending: false, alt: { es: "Corredor recién chorreado de la residencia Las Olas, en Dominicalito", en: "Freshly poured walkway at the Las Olas residence in Dominicalito" } },
+  'las-olas-corredor': { id: 97, w: 960, h: 1280, sizes: [640, 960], folder: 'pendientes', pending: true, alt: { es: "Corredor recién chorreado de la residencia Las Olas, en Dominicalito", en: "Freshly poured walkway at the Las Olas residence in Dominicalito" } },
   // Ampliación 2026-12-18: carpetas del cliente en Fotos/ (src relativo a esa carpeta).
   // kind: 'render' = visualización del diseño previsto, nunca una fotografía de obra.
   'dapezi-fachada-andamios': { src: "Casa Dapezi/WhatsApp Image 2026-12-14 at 10.14.50 (8).jpeg", w: 1600, h: 1200, sizes: [640, 1024, 1600], folder: 'obra', pending: false, alt: { es: "Casa Dapezi en construcción: estructura de varios niveles con andamios", en: "Casa Dapezi under construction: a multi-level structure with scaffolding" } },
@@ -98,7 +99,7 @@ export const visible = (keys) => keys.filter((k) => PHOTOS[k] && (SHOW_PENDING |
 export const GALLERIES = {
   carabao: ['carabao-piscina-atardecer', 'carabao-aerea', 'carabao-piscina-casa', 'carabao-comedor-piscina', 'carabao-terraza-vista', 'carabao-terraza-atardecer', 'carabao-comedor-exterior', 'carabao-cocina', 'carabao-bano-tina', 'carabao-dormitorio-vista'],
   // Casa Dapezi: solo fotografías reales de la obra. Los renders van aparte.
-  dapezi: ['dapezi-fachada-andamios', 'dapezi-rotulo-obra', 'dapezi-niveles-superiores', 'dapezi-corredor-planta-baja', 'dapezi-espacio-interior', 'dapezi-habitacion-obra-gris', 'dapezi-escalera', 'dapezi-escalera-trabajador', 'dapezi-muro-exterior', 'casa-dapezi-formaleta'],
+  dapezi: ['dapezi-fachada-andamios', 'dapezi-rotulo-obra', 'dapezi-niveles-superiores', 'dapezi-corredor-planta-baja', 'dapezi-espacio-interior', 'dapezi-habitacion-obra-gris', 'dapezi-escalera', 'dapezi-escalera-trabajador', 'dapezi-muro-exterior'],
   dapeziRenders: ['dapezi-render-fachada', 'dapezi-render-jardin', 'dapezi-render-dormitorio'],
   portalon: ['portalon-piscina-jacuzzi', 'portalon-vista-general', 'portalon-sala-vista', 'portalon-borde-piscina', 'portalon-cuneta-jardin', 'portalon-formaleta-cuneta', 'portalon-adoquin-entrada', 'portalon-adoquin-circulo', 'portalon-porcelanato-corredor', 'portalon-bano-hexagonos', 'portalon-hexagonos-colocacion', 'portalon-cielo-madera-instalacion', 'portalon-cielo-madera', 'portalon-alero-madera', 'portalon-carpintero', 'portalon-densglass', 'portalon-enchape-piedra'],
   lasOlas: ['las-olas-piscina', 'las-olas-cocina', 'las-olas-sala', 'las-olas-bano-doble', 'las-olas-lavamanos-piedra', 'las-olas-tina', 'las-olas-tina-piedra', 'las-olas-alero', 'las-olas-alero-instalacion', 'las-olas-deck'],

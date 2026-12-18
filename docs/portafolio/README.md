@@ -22,7 +22,7 @@ Los originales no se modificaron. Las copias web están en `apps/web/public/imag
 | Proyecto | Recibidas | En el sitio | Portada |
 |---|---|---|---|
 | Carabao Villa | 28 + 29 (las mismas tomas) | 10 + portada (sin cambios) | `carabao-piscina-atardecer` |
-| Casa Dapezi, avances | 11 | 9 + la formaleta ya publicada = 10 | `dapezi-fachada-andamios` |
+| Casa Dapezi, avances | 11 | 9 (la formaleta publicada antes se retiró el 2026-12-18) | `dapezi-fachada-andamios` |
 | Casa Dapezi, renders | 4 | 3 | (no se usan como portada) |
 | Casa Portalón | 43 | 17 | `portalon-piscina-jacuzzi` |
 | Las Olas | 28 | 10 | `las-olas-piscina` |
@@ -49,7 +49,9 @@ Carabao y Carabao-Coldwell son la misma propiedad: 28 de las 29 fotos de Coldwel
 
 **Carabao Villa:** sin cambios. Las 18 fotos de Coldwell que no se usan son interiores y vistas cuyo alcance no está confirmado (la empresa hizo la piscina y los acabados, no la casa).
 
-**Foto retirada:** `las-olas-corredor` (#97 del inventario) ya no se muestra en Las Olas: no está en la carpeta del cliente y su losa metálica se parece más a Casa Portalón. Los archivos siguen en `public/images/obra/` hasta confirmar.
+**Foto retirada:** `las-olas-corredor` (#97 del inventario) ya no se muestra en Las Olas: no está en la carpeta del cliente y su losa metálica se parece más a Casa Portalón. Sus copias pasaron a `public/images/pendientes/` (fuera de git y del build) hasta confirmar.
+
+**Foto retirada (2026-12-18):** `casa-dapezi-formaleta` (#127) ya no se publica: no está en la carpeta Casa Dapezi del cliente. Copias en `public/images/pendientes/` hasta confirmar.
 
 ## Dónde se ve
 

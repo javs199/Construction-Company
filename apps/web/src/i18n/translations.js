@@ -56,7 +56,7 @@ const translations = {
         dapezi: { name: 'Casa Dapezi', place: 'Manuel Antonio', scope: 'Ground-up home', status: 'In progress', note: 'A new home under construction. Site photos and renders of the planned design are shown separately.' },
         // Lugar, alcance y estado sin confirmar: se dejan vacíos y no se muestran.
         portalon: { name: 'Casa Portalón', place: '', scope: '', status: '', note: 'Construction progress in photos: ceilings, flooring, cladding, paving and the pool.' },
-        lasOlas: { name: 'Las Olas', place: 'Dominicalito', scope: 'Ground-up private residence', status: 'Completed', note: 'A private residence built from the ground up.' },
+        lasOlas: { name: 'Las Olas', place: 'Dominicalito', scope: 'Ground-up private residence', status: 'Completed', note: 'Photos of the pool, kitchen, living room, bathrooms, stone finishes, eaves and deck.' },
       },
     },
     galleries: {
@@ -256,7 +256,7 @@ const translations = {
         dapezi: { name: 'Casa Dapezi', place: 'Manuel Antonio', scope: 'Casa desde cero', status: 'En proceso', note: 'Casa nueva en construcción. Las fotos de la obra y los renders del diseño previsto se muestran por separado.' },
         // Lugar, alcance y estado sin confirmar: se dejan vacíos y no se muestran.
         portalon: { name: 'Casa Portalón', place: '', scope: '', status: '', note: 'Avance de obra en fotos: cielos, pisos, enchapes, adoquín y piscina.' },
-        lasOlas: { name: 'Las Olas', place: 'Dominicalito', scope: 'Residencia privada desde cero', status: 'Terminada', note: 'Residencia privada construida desde cero.' },
+        lasOlas: { name: 'Las Olas', place: 'Dominicalito', scope: 'Residencia privada desde cero', status: 'Terminada', note: 'Fotos de la piscina, la cocina, la sala, los baños, los acabados en piedra, el alero y el deck.' },
       },
     },
     galleries: {
