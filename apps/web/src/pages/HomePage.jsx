@@ -5,6 +5,7 @@ import Header from '@/components/site/Header';
 import Hero from '@/components/site/Hero';
 import StatementProjects from '@/components/site/StatementProjects';
 import Carabao from '@/components/site/Carabao';
+import ProjectGalleries from '@/components/site/ProjectGalleries';
 import Services from '@/components/site/Services';
 import Pools from '@/components/site/Pools';
 import Process from '@/components/site/Process';
@@ -30,6 +31,7 @@ export default function HomePage() {
           <Hero />
           <StatementProjects />
           <Carabao />
+          <ProjectGalleries />
           <Services />
           <Pools />
           <Process />
