@@ -1,12 +1,12 @@
 import React from 'react';
 import { useLanguage } from '@/i18n/LanguageContext';
-import { GALLERIES, PUBLISHED, SHOW_PENDING, visible } from '@/data/photos';
+import { GALLERIES, SHOW_PENDING, visible } from '@/data/photos';
 import Reveal from '@/components/Reveal';
 import Carousel from './Carousel';
 
 // Con las fotos de etapas (aún sin confirmar, solo en local) la sección explica
-// cómo se hace una piscina. En producción solo hay una foto publicada, así que
-// la sección presenta el servicio sin prometer una secuencia del proceso.
+// cómo se hace una piscina. En producción muestra un carrusel con las piscinas
+// y jacuzzis ya publicados en el sitio, sin prometer una secuencia del proceso.
 export default function Pools() {
   const { t } = useLanguage();
   const keys = visible(GALLERIES.poolStages);
@@ -29,8 +29,8 @@ export default function Pools() {
           {SHOW_PENDING && <p className="wrap mt-4 text-[13px] text-[var(--band-accent)]">{t('pools.pendingNote')}</p>}
         </div>
       ) : (
-        <div className="wrap mt-10">
-          <img src={PUBLISHED.pools} width="1280" height="960" alt={t('pools.photoAlt')} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-[10px] object-cover object-[60%_80%] md:aspect-[16/9]" />
+        <div className="mt-8 md:mt-10">
+          <Carousel keys={visible(GALLERIES.pools)} ariaLabel={t('pools.titleSingle')} />
         </div>
       )}
     </section>
