@@ -110,6 +110,8 @@ const translations = {
     pools: {
       title: 'How a pool gets built',
       titleSingle: 'Custom pools and jacuzzis',
+      finished: 'Finished pools and jacuzzis',
+      building: 'Under construction',
       leadSingle: 'Pools and jacuzzis built as part of the property, not added on afterwards.',
       photoAlt: 'Jacuzzi with an open view of the valley and the coast.',
       lead: 'Photos from different jobs, in the order a pool is built.',
@@ -310,6 +312,8 @@ const translations = {
     pools: {
       title: 'Así se hace una piscina',
       titleSingle: 'Piscinas y jacuzzis a medida',
+      finished: 'Piscinas y jacuzzis terminados',
+      building: 'En construcción',
       leadSingle: 'Piscinas y jacuzzis construidos como parte de la propiedad, no como un añadido.',
       photoAlt: 'Jacuzzi con vista abierta al valle y a la costa.',
       lead: 'Fotos de distintas obras, en el orden en que se construye una piscina.',

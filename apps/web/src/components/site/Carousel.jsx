@@ -60,6 +60,7 @@ function Slide({ v, pos, sw, sh, step, n, item, label, isActive, onActivate, reg
           loading="lazy"
           decoding="async"
           draggable={false}
+          style={item.position ? { objectPosition: item.position } : undefined}
           className="pointer-events-none h-full w-full select-none object-cover"
         />
         {label && (
