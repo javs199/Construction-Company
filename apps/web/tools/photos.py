@@ -18,7 +18,7 @@ STEPS = [640, 1024, 1600, 2160]
 SEL = {
   # Casa Dapezi: avances de construcción
   'dapezi-fachada-andamios': 'Casa Dapezi/WhatsApp Image 2026-12-14 at 10.14.50 (8).jpeg',
-  'dapezi-rotulo-obra': 'Casa Dapezi/WhatsApp Image 2026-12-14 at 10.14.50 (9).jpeg',
+  'dapezi-rotulo-obra': '../Montajes/cartel-logo-nuevo/cartel-logo-anie.png',  # montaje: logo Anie sobre la foto (9)
   'dapezi-niveles-superiores': 'Casa Dapezi/WhatsApp Image 2026-12-14 at 10.14.51.jpeg',
   'dapezi-corredor-planta-baja': 'Casa Dapezi/WhatsApp Image 2026-12-14 at 10.14.50 (2).jpeg',
   'dapezi-espacio-interior': 'Casa Dapezi/WhatsApp Image 2026-12-14 at 10.14.50 (7).jpeg',
