@@ -48,11 +48,11 @@ function LazyCarousel(props) {
   );
 }
 
-function GalleryBlock({ id, title, count, note, keys, labels, captions, ariaLabel }) {
+export function GalleryBlock({ id, title, count, note, keys, labels, captions, ariaLabel, as: Heading = 'h4' }) {
   return (
     <div className="mt-10 first:mt-0 md:mt-14">
       <div className="wrap flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between">
-        <h4 id={id} className="font-display text-[clamp(1.35rem,2.1vw,1.9rem)] leading-tight">{title}</h4>
+        <Heading id={id} className="font-display text-[clamp(1.35rem,2.1vw,1.9rem)] leading-tight">{title}</Heading>
         <p className="band-muted text-[14px] tabular-nums">{count}</p>
       </div>
       {note && <div className="wrap"><p className="mt-2 max-w-2xl text-[15px] leading-snug text-[var(--band-accent)]">{note}</p></div>}
